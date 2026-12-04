@@ -1,0 +1,962 @@
+% =============================================================================
+% گزارش پروژه کارشناسی -- دانشگاه شهرکرد (نسخهٔ کوتاه)
+% قالب: XeLaTeX + xepersian (مطابق استاندارد پروژه کارشناسی)
+% =============================================================================
+\documentclass[12pt,a4paper]{report}
+
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+
+\usepackage[a4paper]{geometry}
+\geometry{top=3cm,bottom=2.5cm,left=2.5cm,right=3cm}
+
+\usepackage{graphicx}
+\emergencystretch=3em
+\tolerance=1000
+\hbadness=10000
+\hfuzz=2pt
+
+\usepackage[hyphens]{url}
+\Urlmuskip=0mu plus 1mu
+\usepackage{xurl}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!50!black,
+  pdftitle={تشخیص متن تولیدشده توسط هوش مصنوعی در زبان فارسی},
+  pdfauthor={احسان ترابی فارسانی},
+}
+
+\input{generated/macros}
+
+\makeatletter
+% تنظیم فونت ۱۳ پوینت و فاصلهٔ خطوط ۰.۹ سانتی‌متر (~25.5pt) مطابق استاندارد Word
+\renewcommand\normalsize{\@setfontsize\normalsize{13pt}{25.5pt}}
+\renewcommand\small{\@setfontsize\small{11.5pt}{19pt}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{10pt}{14.5pt}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{8.5pt}{11.5pt}}
+\normalsize
+
+% تضمین تعریف \if@mainmatter در کلاس report
+\@ifundefined{if@mainmatter}{\let\if@mainmatter\iftrue}{}
+
+% حاشیهٔ بالای صفحهٔ اول فصل‌ها: ۳cm + ۳۰mm = ۶cm دقیق مطابق استاندارد Word
+\renewcommand\@makechapterhead[1]{%
+  {\parindent\z@\raggedright
+    \vspace*{30mm}%
+    \ifnum \c@secnumdepth >\m@ne
+      \if@mainmatter
+        {\LARGE\bfseries \@chapapp~\thechapter}%
+        \par\nobreak
+        \vskip 12\p@
+      \fi
+    \fi
+    \interlinepenalty\@M
+    {\huge\bfseries #1}%
+    \par\nobreak
+    \vskip 22\p@
+  }}
+\renewcommand\@makeschapterhead[1]{%
+  {\parindent\z@
+    \vspace*{30mm}%
+    \interlinepenalty\@M
+    {\huge\bfseries #1}%
+    \par\nobreak
+    \vskip 22\p@
+  }}
+\makeatother
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% پیش‌بارگذاری bigfoot برای جلوگیری از هشدارهای footdir
+\RequirePackage[para]{bigfoot}
+
+\usepackage{xepersian}
+\settextfont[
+  Path = /home/ehsan/.fonts/truetype/XBZar/Zar/,
+  Extension = .ttf,
+  UprightFont = *,
+  ItalicFont = *,
+  AutoFakeBold = 2.5,
+  AutoFakeSlant = 0.15,
+]{XB Zar}
+
+% فونت انگلیسی ۱۳ پوینت Times New Roman (با جایگزین خودکار در صورت نبود)
+\IfFontExistsTF{Times New Roman}{%
+  \setlatintextfont{Times New Roman}%
+}{%
+  \setlatintextfont{Liberation Serif}%
+}
+
+\setdigitfont[
+  Path = /home/ehsan/.fonts/truetype/XBZar/Zar/,
+  Extension = .ttf,
+  UprightFont = *,
+  ItalicFont = *,
+  AutoFakeBold = 2.5,
+  AutoFakeSlant = 0.15,
+]{XB Zar}
+
+% جداکنندهٔ خط تیره در شمارهٔ زیرعنوان‌ها (مانند ۲-۱)
+\SepMark{-}
+
+\DeclareRobustCommand{\en}[1]{\lr{\XeTeXinterchartokenstate=0 #1}}
+\DeclareRobustCommand{\code}[1]{\lr{\XeTeXinterchartokenstate=0\texttt{#1}}}
+\DeclareRobustCommand{\fa}[1]{\rl{#1}}
+
+\newenvironment{LTRverb}
+  {\begin{LTR}\XeTeXinterchartokenstate=0\small}
+  {\end{LTR}}
+
+\newenvironment{tikzltr}
+  {\begin{latin}\XeTeXinterchartokenstate=0\centering}
+  {\end{latin}}
+
+\tikzset{
+  every node/.style={font=\footnotesize\linespread{1.15}\selectfont},
+  box/.style={draw=blue!45!black, line width=0.6pt, rounded corners=3pt,
+              align=center, inner sep=4.5pt, minimum height=9.5mm, fill=blue!6},
+  data/.style={draw=orange!60!black, line width=0.6pt, rounded corners=3pt,
+               align=center, inner sep=4.5pt, minimum height=9.5mm, fill=orange!12},
+  ext/.style={draw=black!55, line width=0.6pt, dashed, rounded corners=3pt,
+              align=center, inner sep=4.5pt, minimum height=9.5mm, fill=gray!10},
+  usr/.style={draw=yellow!50!black, line width=0.6pt, rounded corners=3pt,
+              align=center, inner sep=4.5pt, minimum height=9.5mm, fill=yellow!18},
+  proc/.style={draw=green!45!black, line width=0.6pt, rounded corners=3pt,
+               align=center, inner sep=4.5pt, minimum height=9.5mm, fill=green!10},
+  froz/.style={draw=black!60, line width=0.6pt, rounded corners=3pt,
+               align=center, inner sep=4.5pt, minimum height=9.5mm, fill=gray!22},
+  art/.style={draw=violet!55!black, line width=0.6pt, rounded corners=3pt,
+              align=center, inner sep=4.5pt, minimum height=9.5mm, fill=violet!10},
+  lane/.style={font=\small\bfseries\linespread{1.15}\selectfont, align=center,
+               fill=gray!14, draw=gray!50, rounded corners=2pt, inner sep=3.5pt},
+  w/.style={text width=#1},
+  arr/.style={-{Stealth[length=2.2mm, width=1.6mm]}, line width=0.75pt, draw=black!75},
+  arrd/.style={arr, dashed, draw=black!60},
+  lbl/.style={font=\scriptsize\linespread{1.05}\selectfont, align=center,
+              fill=white, inner sep=1.5pt},
+}
+
+% وسط‌چین شدن توضیح شکل‌ها و جدول‌ها حتی در حالت چندخطی
+\captionsetup{font=small, labelfont=bf, labelsep=colon, skip=8pt, justification=centering}
+
+\renewcommand{\chaptername}{فصل}
+\renewcommand{\appendixname}{پیوست}
+\renewcommand{\contentsname}{فهرست مطالب}
+\renewcommand{\bibname}{مراجع}
+
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.9em}}
+\makeatother
+
+% سربرگ اختصاصی هر فصل: شماره و عنوان فصل + شمارهٔ صفحه در وسط پایین
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\bfseries\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+% صفحات پیش از متن اصلی و صفحهٔ نخست هر فصل بدون سربرگ و پابرگ
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\newcommand{\universitylogo}{%
+  \IfFileExists{logo.png}%
+    {\includegraphics[width=3.2cm]{logo.png}}%
+    {\IfFileExists{logo.jpg}%
+      {\includegraphics[width=3.2cm]{logo.jpg}}%
+      {\fbox{\parbox[c][3cm][c]{3.8cm}{\centering جای آرم\\دانشگاه}}}}%
+}
+
+\begin{document}
+
+\pagestyle{empty}
+\pagenumbering{abjad}
+
+% ۱) برگ نخست: سفید
+\thispagestyle{empty}
+\null
+\clearpage
+
+% ۲) بسم الله الرحمن الرحیم
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  {\huge بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِیم}
+\end{center}
+\vspace*{\fill}
+\clearpage
+
+% ۳) صفحهٔ عنوان
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{5mm}
+  \universitylogo\\[4mm]
+  {\large\bfseries دانشگاه شهرکرد}\\
+  {\normalsize دانشکدهٔ فنی و مهندسی --- گروه مهندسی کامپیوتر}\\[4mm]
+  {\normalsize گزارش پروژهٔ کارشناسی}\\[8mm]
+  {\huge\bfseries تشخیص متن تولیدشده توسط هوش مصنوعی در زبان فارسی}\\[6mm]
+  {\large طراحی معماری چندمدلی، روش‌شناسی یادگیری ماشین و یادگیری عمیق، و تحلیل تعمیم‌پذیری}\\[20mm]
+  {\large\bfseries استاد راهنما}\\[2mm]
+  {دکتر مرضیه ورپشتی}\\[10mm]
+  {\large\bfseries نگارنده}\\[2mm]
+  {احسان ترابی فارسانی}\\[\fill]
+  {\large آبان ۱۴۰۵}\\[8mm]
+\end{center}
+\clearpage
+
+% فعال‌سازی یکنواخت شماره‌گذاری ابجد برای صفحات پیش از متن اصلی
+\pagestyle{plain}
+\setcounter{page}{1}
+
+% ۴) تشکر و قدردانی
+\phantomsection
+\addcontentsline{toc}{chapter}{تشکر و قدردانی}
+\chapter*{تشکر و قدردانی}
+از استاد راهنمای محترم، سرکار خانم دکتر مرضیه ورپشتی، که با راهنمایی‌های علمی و دیدگاه‌های ارزشمند خود مسیر اجرای این پژوهش را روشن ساختند، صمیمانه سپاس‌گزارم. همچنین از پژوهشگران و توسعه‌دهندگان جامعهٔ متن‌باز، به‌ویژه سازندگان کتابخانه‌های سایکیت‌لرن\LTRfootnote{scikit-learn}، پایتورچ\LTRfootnote{PyTorch}، ترنسفورمرز\LTRfootnote{Transformers} و شکر\LTRfootnote{shekar}، و گروه پژوهشی هوشواره‌لب\LTRfootnote{HooshvareLab} که مدل‌های زبانی پایهٔ فارسی را در اختیار جامعهٔ علمی قرار دادند، قدردانی می‌کنم.
+
+% ۵) فهرست
+\tableofcontents
+
+% فهرست شکل‌ها و جداول
+\listoffigures
+\listoftables
+
+% ۶) چکیده
+\phantomsection
+\addcontentsline{toc}{chapter}{چکیده}
+\chapter*{چکیده}
+این گزارش به طراحی، پیاده‌سازی و ارزیابی سامانه‌ای جامع برای تشخیص متون تولیدشده توسط هوش مصنوعی در زبان فارسی می‌پردازد. سامانه شانزده مدل در پنج خانوادهٔ الگوریتمی را پوشش می‌دهد: مدل‌های کلاسیک مبتنی بر TF-IDF و ویژگی‌های سبک‌شناسی، شبکه‌های عصبی عمیق آموزش‌دیده از صفر، ترنسفورمرهای پیش‌آموزش‌دیده فارسی (جی‌پی‌تی-۲ و پارس‌برت)، لایهٔ تصمیم‌گیری ساختاریافته (سیستم-یک و لایا)، و سیاست‌های مبتنی بر یادگیری تقویتی. متون ماشینی با ۷۰ مدل زبانی در پنج سبک تولید شده‌اند. در نسخهٔ دوم مجموعه‌داده، با افزودن شش دامنهٔ انسانی و حذف سه‌مرحله‌ای تکرارها، پیکره‌ای سه‌کلاسه شامل انسان، ماشین خام و ماشین بازنویسی‌شده شکل گرفته است.
+
+برای جلوگیری از نشت موضوعی، تفکیک گروه‌محور به‌کار رفته و فضای ویژگی تا ۱۵۰٬۰۰۰ یک‌گرم تا سه‌گرم محدود شده است. شبکه‌های کانولوشنی متن ($F_1=۰.۹۹۱۹$) و بازگشتی توجهی ($F_1=۰.۹۸۸۳$) بر پایه‌های کلاسیک و بازگشتی پایه تقدم یافتند. ترنسفورمرها در ارزیابی مسیر استنتاج استاندارد بدون خطا عمل کردند. در ارزیابی گروه‌محور، میانگین ماکروی $F_1$ برابر $۰.۹۳۹۲$ و در برابر تولیدکننده‌های دیده‌نشده $۰.۹۶۵۹$ ثبت شد. مدل‌های درختی در برابر بازنویسی مصون ماندند، اما متون ماشینی بازنویسی‌شده چالش اصلی باقی‌ماند. سیاست تصمیم دومرحله‌ای با کالیبراسیون، نرخ خطای مثبت کاذب را زیر $۰.۵٪$ مهار کرد.
+
+\vspace{4mm}
+\noindent\textbf{کلیدواژه‌ها:} تشخیص متن هوش مصنوعی؛ پردازش زبان طبیعی فارسی؛ سبک‌شناسی محاسباتی؛ شبکه‌های ترنسفورمر؛ کالیبراسیون احتمال؛ ارزیابی گروه‌محور.
+
+\clearpage
+\pagestyle{fancy}
+\pagenumbering{arabic}
+
+% -----------------------------------------------------------------------------
+% فصل ۱ -- مقدمه
+% -----------------------------------------------------------------------------
+\chapter{مقدمه}\label{ch:intro}
+
+\section{انگیزه و اهمیت مسئله}\label{sec:intro-motivation}
+گسترش سریع مدل‌های زبانی بزرگ\LTRfootnote{Large Language Models (LLMs)} و دسترسی همگانی به ابزارهای تولید متن، تشخیص منشأ متون را به یکی از مسائل مهم پردازش زبان طبیعی تبدیل کرده است. امروزه دانشگاه‌ها برای ارزیابی اصالت نوشته‌های علمی، رسانه‌ها برای پالایش محتوا و مدیران سکوهای انتشار متن، نیازمند ابزارهایی هستند که نوشته‌های انسانی را از متون تولیدشده توسط ماشین تفکیک کنند. بااین‌حال، اغلب سامانه‌های تشخیص موجود با تمرکز بر زبان انگلیسی توسعه یافته‌اند و در مواجهه با متون فارسی دچار افت صحت یا نرخ بالای خطای مثبت کاذب می‌شوند. تفاوت‌های ساختاری و صرفی زبان فارسی، چالش‌های خط و نیم‌فاصله، و کمبود مجموعه‌داده‌های مرجع فارسی، عوامل اصلی این شکاف عملکردی هستند.
+
+هدف این پروژه، طراحی و پیاده‌سازی یک سامانهٔ بومی و چندمدلی برای زبان فارسی است؛ سامانه‌ای که طیف متنوعی از الگوریتم‌ها (از ماشین بردار پشتیبان خطی تا ترنسفورمرهای پیش‌آموزش‌دیده) را روی داده‌های متوازن فارسی آموزش می‌دهد، آن‌ها را در شرایط تغییر توزیع\LTRfootnote{Distribution Shift} می‌آزماید و در قالب یک وب‌سرویس و رابط کاربری در دسترس قرار می‌دهد. در این گزارش، هر معیار عددی در بستر شرایط اندازه‌گیری خود گزارش شده و نقاط ضعف سامانه در مواجهه با متون کوتاه یا محاوره‌ای به‌صورت شفاف تحلیل شده است (بخش~\ref{sec:eval-limitations}).
+
+\section{چالش‌های ویژهٔ زبان فارسی}\label{sec:intro-persian}
+پردازش زبان فارسی در مسئلهٔ تشخیص متن، چهار چالش مشخص دارد که طراحی خط‌لولهٔ پیش‌پردازش و انتخاب معماری مدل‌های این سامانه را شکل داده‌اند:
+\begin{itemize}[rightmargin=1.2em]
+  \item \textbf{چندگانگی کدگذاری کاراکترها:} در متون وب فارسی، اختلاط کاراکترهای عربی و فارسی (مانند «ي» و «ك» عربی در برابر «ی» و «ک» فارسی) رایج است و بدون یکسان‌سازی اولیه، یک واژهٔ واحد به دو شناسهٔ متفاوت در واژگان مدل نگاشت می‌شود.
+  \item \textbf{ناهمگونی در کاربرد نیم‌فاصله:} نویسهٔ اتصال‌ناپذیر با عرض صفر\LTRfootnote{Zero-Width Non-Joiner (ZWNJ)} در افعال و واژه‌های مرکب ممکن است به صورت‌های متفاوتی نوشته شود (مانند «می‌روم»، «می روم» و «میروم») که مرز توکن‌ها را تغییر داده و نیازمند نرمال‌سازی پیش از توکن‌سازی است.
+  \item \textbf{ساختار صرفی و اشتقاقی غنی:} در زبان فارسی، افزودن پیشوندها، پسوندها و شناسه‌های فعلی، صورت‌های ظاهری متعددی از یک ریشهٔ واحد می‌سازد. بدون ریشه‌یابی در مدل‌های کیسه‌واژه\LTRfootnote{Bag-of-Words}، ابعاد فضای ویژگی متورم و ماتریس داده‌ها تنک\LTRfootnote{Sparse} می‌شود.
+  \item \textbf{محدودیت مدل‌های پایهٔ پیش‌آموزش‌دیده:} مدل‌های پیش‌آموزش‌دیدهٔ جی‌پی‌تی-۲ فارسی\LTRfootnote{GPT-2-fa} و پارس‌برت دانش زبانی دارند که نقش تعیین‌کننده‌ای در برتری ترنسفورمرها نسبت به شبکه‌های آموزش‌دیده از صفر دارد.
+\end{itemize}
+
+نکتهٔ کلیدی آن است که یک پیش‌پردازش واحد برای تمامی خانواده‌های مدل بهینه نیست. ریشه‌یابی\LTRfootnote{Lemmatization} برای مدل‌های کلاسیک و واژگانی ضروری است، اما برای مدل‌های ترنسفورمر زیان‌بار است؛ زیرا توکن‌سازهای زیرواژه‌ای بر اساس صورت طبیعی جملات آموزش دیده‌اند. به همین دلیل، دو خط‌لولهٔ پیش‌پردازش مجزا و موازی طراحی شده است (بخش~\ref{sec:preproc-pipelines}).
+
+\section{پیشینهٔ پژوهش و کارهای مرتبط}\label{sec:intro-related}
+رویکردهای موجود برای تشخیص متون تولیدشده توسط ماشین را می‌توان در سه دستهٔ اصلی طبقه‌بندی کرد: (۱) ویژگی‌های سطح واژگانی و سبک‌شناسی محاسباتی با الگوریتم‌های یادگیری ماشین کلاسیک، (۲) شبکه‌های عصبی عمیق و مدل‌های زبانی مبتنی بر معماری ترنسفورمر\LTRfootnote{Transformer Architecture}~\cite{vaswani2017attention} شامل برت\LTRfootnote{BERT}~\cite{devlin2019bert}، پارس‌برت~\cite{farahani2021parsbert} و جی‌پی‌تی-۲~\cite{radford2019gpt2}، و (۳) خروجی‌های تصمیم‌گیری ساختاریافته و کالیبره‌شده نظیر مدل‌های سیستم-یک\LTRfootnote{Jev / Typed AI}~\cite{jev-typesafe} و لایا~\cite{laya2026}. با وجود این پیشرفت‌ها، غالب ارزیابی‌های پیشین یا محدود به زبان انگلیسی بوده‌اند یا بدون مهار نشت موضوعی و تغییر دامنه انجام شده‌اند؛ خلأیی که این پژوهش با تکیه بر داده‌های چنددامنه‌ای فارسی و تفکیک گروه‌محور به آن می‌پردازد.
+
+\section{معماری کلی سامانه}\label{sec:intro-overview}
+شکل~\ref{fig:overview} معماری کلی سامانه را در سه لایهٔ اصلی نشان می‌دهد: (۱) لایهٔ گردآوری و تفکیک گروه‌محور داده‌ها، (۲) لایهٔ آموزش پنج خانوادهٔ الگوریتمی و تجمیع در دفتر ثبت مدل‌ها، و (۳) لایهٔ سرویس‌دهی برخط با فست‌ای‌پی‌آی\LTRfootnote{FastAPI} و رابط کاربری وب با نکست‌جی‌اس\LTRfootnote{Next.js}.
+
+\begin{figure}[htbp]
+\begin{tikzltr}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[lane, w=15.2cm] (l1) at (0, 0)
+    {\fa{لایهٔ ۱: گردآوری داده‌ها، حذف تکرار سه‌مرحله‌ای و تفکیک گروه‌محور}};
+  \node[data, w=7.2cm] (d_ai) at (-3.9, -1.25)
+    {\fa{\textbf{تولید متن ماشینی (۷۰ مدل زبانی / نه درگاه)}}\\[2pt]
+     \fa{\scriptsize پنج سبک نگارشی $\times$ $1{,}428$ موضوع $\times$ دمای تصادفی}};
+  \node[data, w=7.2cm] (d_hu) at (3.9, -1.25)
+    {\fa{\textbf{متون انسانی (شش دامنهٔ متن)}}\\[2pt]
+     \fa{\scriptsize وبلاگ، خبر، دانشنامه، شبکه اجتماعی، حقوقی، زیرنویس}};
+  \node[proc, w=15.2cm] (dedup) at (0, -2.7)
+    {\fa{\textbf{حذف تکرار سه‌مرحله‌ای}}\\[2pt]
+     \fa{\scriptsize دقیق → نزدیک (SimHash) → میان‌برچسبی}};
+  \node[proc, w=15.2cm] (split) at (0, -4.1)
+    {\fa{\textbf{تفکیک گروه‌محور ۷۰/۱۰/۲۰}}\\[2pt]
+     \fa{\scriptsize stratification on label + group-disjoint on topic\_id}};
+  \node[lane, w=15.2cm] (l2) at (0, -5.5)
+    {\fa{لایهٔ ۲: آموزش پنج خانوادهٔ الگوریتمی و تجمیع در دفتر ثبت مدل‌ها}};
+  \node[box, w=2.8cm] (m1) at (-5.5, -6.75)
+    {\fa{\textbf{کلاسیک (۵ مدل)}}\\[2pt]
+     \fa{\scriptsize TF-IDF + ۱۰ ویژگی سبک‌شناسی}};
+  \node[box, w=2.8cm] (m2) at (-2.5, -6.75)
+    {\fa{\textbf{عمیق واژگانی (۳ مدل)}}\\[2pt]
+     \fa{\scriptsize BiLSTM، TextCNN، Attention-BiLSTM}};
+  \node[box, w=2.8cm] (m3) at (0.5, -6.75)
+    {\fa{\textbf{ترنسفورمرها (۲ مدل)}}\\[2pt]
+     \fa{\scriptsize GPT-2، ParsBERT}};
+  \node[box, w=2.8cm] (m4) at (3.5, -6.75)
+    {\fa{\textbf{تصمیم (۲ مدل)}}\\[2pt]
+     \fa{\scriptsize System-One، Laya}};
+  \node[box, w=2.8cm] (m5) at (6.5, -6.75)
+    {\fa{\textbf{تقویتی (۲ مدل)}}\\[2pt]
+     \fa{\scriptsize RLCD، REINFORCE}};
+  \node[art, w=15.2cm] (reg) at (0, -8.7)
+    {\fa{\textbf{دفتر ثبت مدل‌ها (\code{models.json}) + پرونده‌های وزن (\code{models/}) + توکن‌سازهای محلی}}\\[2pt]
+     \fa{\scriptsize شانزده مدل مستقر + مدل ترکیبی وزن‌دار --- بارگذاری یک‌باره در زمان راه‌اندازی سرور}};
+  \node[lane, w=15.2cm] (l3) at (0, -10.1)
+    {\fa{لایهٔ ۳: سرویس استنتاج برخط و رابط کاربری وب}};
+  \node[box, w=4.6cm] (srv) at (-5.2, -11.3)
+    {\fa{\textbf{سرویس \en{FastAPI} (درگاه 8000)}}\\[2pt]\fa{\scriptsize مسیردهی پویا در زمان اجرا}};
+  \node[box, w=4.6cm] (web) at (0, -11.3)
+    {\fa{\textbf{رابط \en{Next.js} (درگاه 3000)}}\\[2pt]\fa{\scriptsize تشخیص، توضیح، و بازبینی}};
+  \node[box, w=4.6cm] (api) at (5.2, -11.3)
+    {\fa{\textbf{پایگاه \en{TypeSafe} مقایسه}}\\[2pt]\fa{\scriptsize ارزیابی تعمیم‌پذیری در عمل}};
+  \foreach \x in {d_ai,d_hu} \draw[arr] (l1.south -| \x.north) -- (\x.north);
+  \draw[arr] (d_ai.south) -- (dedup.north);
+  \draw[arr] (d_hu.south) -- (dedup.north);
+  \draw[arr] (dedup.south) -- (split.north);
+  \draw[arr] (split.south) -- (l2.north);
+  \foreach \x in {m1,m2,m3,m4,m5} \draw[arr] (l2.south -| \x.north) -- (\x.north);
+  \foreach \x in {m1,m2,m3,m4,m5} \draw[arr] (\x.south) -- (\x.south |- reg.north);
+  \draw[arr] (reg.south) -- (l3.north);
+  \foreach \x in {srv,web,api} \draw[arr] (l3.south -| \x.north) -- (\x.north);
+\end{tikzpicture}}%
+\end{tikzltr}
+\caption{معماری کلی سامانه: لایهٔ ۱ گردآوری و تفکیک گروه‌محور داده‌ها، لایهٔ ۲ آموزش پنج خانوادهٔ الگوریتمی و تجمیع در دفتر ثبت، لایهٔ ۳ سرویس برخط و رابط وب.}
+\label{fig:overview}
+\end{figure}
+
+\section{ساختار گزارش}\label{sec:intro-structure}
+ادامهٔ این گزارش در شش فصل و یک پیوست تنظیم شده است: فصل~\ref{ch:data} گردآوری داده‌ها، حذف تکرار و تفکیک گروه‌محور؛ فصل~\ref{ch:prep} دو خط‌لولهٔ پیش‌پردازش، فضای برداری و ویژگی‌های سبک‌شناسی؛ فصل~\ref{ch:models} خانواده‌های سه‌گانهٔ الگوریتمی (کلاسیک، عمیق، و مبتنی بر ترنسفورمر)؛ فصل~\ref{ch:eval} ارزیابی سخت‌گیرانه و تحلیل خطاها؛ فصل~\ref{ch:conclusion} جمع‌بندی و کارهای آینده؛ پیوست~\ref{appx:repro} راهنمای بازتولید نتایج.
+
+% -----------------------------------------------------------------------------
+% فصل ۲ -- داده‌ها
+% -----------------------------------------------------------------------------
+\chapter{داده‌ها}\label{ch:data}
+
+\section{گردآوری داده‌ها در نسخهٔ نخست}\label{sec:data-sources}
+نسخهٔ نخست مجموعه‌داده از ترکیب دو منبع متنی شکل گرفت: متون تولیدشده توسط مدل‌های زبانی بزرگ (کلاس مثبت) و نوشته‌های وبلاگی انسانی (کلاس منفی). برای ایجاد توازن کامل، به همان تعداد نمونه‌های ماشینی، از پیکرهٔ وبلاگ‌های فارسی به‌صورت تصادفی نمونه‌برداری شد تا مجموعه‌داده‌ای متوازن شامل $21{,}092$ سند ($10{,}546$ نمونه در هر کلاس) شکل گیرد.
+
+در طراحی خط‌لولهٔ تولید متون ماشینی، اصل بنیادین «تنوع حداکثری» بوده است تا مدل تشخیص‌دهنده به جای حفظ کردن سبک یک مدل خاص، ویژگی‌های عمومی نوشتار ماشینی را بیاموزد. تنوع در چهار محور اعمال شد:
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{تنوع مدل تولیدکننده:} درخواست‌های تولید متن به‌صورت ناهمگام به نه درگاه واسط برنامه‌نویسی کاربردی\LTRfootnote{Application Programming Interface (API)} ارسال شدند که در مجموع ۷۰ مدل زبانی از خانواده‌های جی‌پی‌تی\LTRfootnote{GPT}، کلود\LTRfootnote{Claude}، جمینای\LTRfootnote{Gemini}، جما\LTRfootnote{Gemma}، دیپ‌سیک\LTRfootnote{DeepSeek}، لاما\LTRfootnote{Llama} و کوئن\LTRfootnote{Qwen} را پوشش می‌دادند.
+  \item \textbf{تنوع سبک نگارش:} هر درخواست با یکی از پنج دستورالعمل سیستمی شامل «مقالهٔ رسمی»، «پست وبلاگی محاوره‌ای»، «متن آموزشی گام‌به‌گام»، «متن تحلیلی-انتقادی» و «خلاصهٔ ساختاریافته» همراه شد.
+  \item \textbf{تنوع موضوعی:} موضوع هر متن از میان $1{,}428$ عنوان یکتای فارسی انتخاب گردید.
+  \item \textbf{تنوع پارامترهای نمونه‌برداری:} پارامتر دمای نمونه‌برداری\LTRfootnote{Temperature} از بازهٔ یکنواخت $[0.30,\ 0.95]$ و پارامتر نمونه‌برداری هسته‌ای\LTRfootnote{Top-$p$ (Nucleus Sampling)} از بازهٔ $[0.80,\ 1.00]$ نمونه‌برداری شدند.
+\end{enumerate}
+
+این مجموعه‌داده به همراه فرادادهٔ کامل هر سند با مجوز متن‌باز آپاچی\LTRfootnote{Apache 2.0 License} در مخزن مجموعهٔ داده‌های هاگینگ‌فیس\LTRfootnote{Hugging Face Datasets} منتشر شده است~\cite{torabifarsani2026dataset}.
+
+\section{گسترش چنددامنه‌ای و پالایش داده در نسخهٔ دوم}\label{sec:data-v2}
+بررسی دقیق نسخهٔ نخست نشان داد که چون تمامی متون انسانی از یک دامنه (وبلاگ‌ها) گردآوری شده‌اند، خطر آن وجود دارد که طبقه‌بند به‌جای یادگیری مرز واقعی «انسان در برابر ماشین»، ویژگی‌های سبکی «وبلاگ در برابر غیروبلاگ» را بیاموزد. برای رفع این کاستی، در نسخهٔ دوم چارچوب داده از پایه بازطراحی شد. در این نسخه، بخش انسانی به \textbf{شش دامنهٔ متنی متنوع} گسترش یافت: وبلاگ‌ها، اخبار (ایسنا)، دانشنامه (ویکی‌پدیای فارسی)، شبکه اجتماعی (توییتر فارسی)، متون اداری و حقوقی، و زیرنویس‌های ترجمه‌شده. همچنین طرح برچسب‌گذاری به \textbf{سه‌کلاسه} ارتقا یافت: نوشتهٔ انسان (\code{human})، تولید مستقیم ماشین (\code{ai}) و متن ماشینیِ بازنویسی‌شده (\code{ai\_revised}).
+
+برای سنجش مقاومت سامانه در برابر بازنویسی، مجموعه‌ای شامل $1{,}200$ متن ماشینیِ بازنویسی‌شده در چهار روش متوازن ساخته شده است: ترجمهٔ رفت‌وبرگشتی\LTRfootnote{Round-Trip Translation} با مدل‌های ترجمهٔ هلسینکی\LTRfootnote{Helsinki-NLP/opus-mt}، جایگزینی واژگانی با مدل زبانی ماسک‌شده (\en{BERT-fa})، آشفتگی ترتیب جملات و نویز نقطه‌گذاری و نیم‌فاصله. ارزیابی پنج مدل کلاسیک روی این مجموعه در بخش~\ref{sec:eval-attack} گزارش شده است.
+
+\section{تفکیک گروه‌محور داده‌ها}\label{sec:data-splits}
+در تفکیک تصادفی در سطح تک‌سند، اسناد مختلفی که درباره یک موضوع واحد تولید شده‌اند می‌توانند هم در بخش آموزش و هم در بخش آزمون قرار گیرند و باعث نشت موضوعی شوند. برای بستن این راه نشت، در نسخهٔ دوم از \textbf{تفکیک گروه‌محور} استفاده شده است تا تمامی اسناد هم‌گروه یکجا در بخش آموزش یا در بخش آزمون قرار گیرند. در سمت متون ماشینی، گروه همان موضوع دستور ورودی است ($1{,}463$ گروه موضوعی) و در سمت متون انسانی، از خوشه‌بندی برداری متون برای تشکیل $749$ گروه معنایی استفاده شده است. تفکیک اصلی داده‌ها شامل $23{,}564$ سند آموزش، $3{,}478$ سند اعتبارسنجی و $6{,}645$ سند آزمون است (جدول~\ref{tab:v2-splits}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{generated/fig_split.png}
+\caption{خط‌لولهٔ ساخت داده در نسخهٔ دوم: تجمع شش دامنهٔ انسانی، متون ماشینی خام و بازنویسی‌شده، عبور از صافی حذف تکرار سه‌مرحله‌ای و تفکیک‌های گروه‌محور.}
+\label{fig:split}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{ترکیب قاب داده نسخهٔ دوم (پس از حذف تکرار) بر اساس برچسب و دامنه.}
+\label{tab:v2-dataset}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+دامنه & انسان & ماشین خام & ماشین بازنویسی‌شده & جمع \\
+\midrule
+ai\_multi & 0 & 10{,}534 & 0 & 10{,}534 \\
+blog & 9{,}796 & 0 & 526 & 10{,}322 \\
+encyclopedia & 2{,}999 & 0 & 521 & 3{,}520 \\
+legal\_admin & 2{,}937 & 0 & 303 & 3{,}240 \\
+news & 2{,}963 & 0 & 558 & 3{,}521 \\
+social\_media & 2{,}206 & 0 & 281 & 2{,}487 \\
+translated\_subtitles & 63 & 0 & 0 & 63 \\
+\midrule
+\bfseries جمع & \bfseries 20{,}964 & \bfseries 10{,}534 & \bfseries 2{,}189 & \bfseries 33{,}687 \\
+\bottomrule
+\end{tabular}}%
+\end{table}
+
+\section{مجموعهٔ حملهٔ بازنویسی}\label{sec:data-attack}
+مجموعهٔ $1{,}200$ متنی ماشینی بازنویسی‌شده در چهار روش متوازن شامل:
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{ترجمهٔ رفت‌وبرگشتی} (۳۰۰ نمونه): با مدل‌های هلسینکی-NLP opus-mt،
+  \item \textbf{جایگزینی واژگانی} (۳۰۰ نمونه): با \en{BERT-fa} ماسک‌شده،
+  \item \textbf{آشفتگی ترتیب جملات} (۳۰۰ نمونه): جا به جایی تصادفی جملات،
+  \item \textbf{نویز نقطه‌گذاری و نیم‌فاصله} (۳۰۰ نمونه): تزریق تصادفی.
+\end{enumerate}
+این مجموعه برای ارزیابی آسیب‌پذیری مدل‌ها در برابر بازنویسی به‌کار رفته است (بخش~\ref{sec:eval-attack}).
+
+% -----------------------------------------------------------------------------
+% فصل ۳ -- پیش‌پردازش و استخراج ویژگی
+% -----------------------------------------------------------------------------
+\chapter{پیش‌پردازش و استخراج ویژگی}\label{ch:prep}
+
+\section{دو خط‌لولهٔ موازی پیش‌پردازش}\label{sec:preproc-pipelines}
+مدل‌های مبتنی بر کیسه‌واژه و شبکه‌های عمیق واژگانی به شدت از ریشه‌یابی سود می‌برند، زیرا ریشه‌یابی صورت‌های صرف‌شدهٔ یک کلمه را به یک نماد واحد تبدیل کرده و از پراکندگی آماری واژگان می‌کاهد. در مقابل، مدل‌های ترنسفورمر پیش‌آموزش‌دیده دارای توکن‌سازهای زیرواژه‌ای کدگذاری زوج‌بایت\LTRfootnote{Byte-Pair Encoding (BPE)} یا وردپیس\LTRfootnote{WordPiece} هستند که روی متون طبیعی آموزش دیده‌اند؛ حذف علائم نگارشی و شکستن افعال به ریشهٔ آن‌ها، جملات را از توزیع طبیعی خارج کرده و کیفیت بردارهای بازنمایی ترنسفورمر را کاهش می‌دهد. بر همین اساس، در این سامانه دو خط‌لولهٔ پیش‌پردازش موازی طراحی شده است (شکل~\ref{fig:pipelines}):
+
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{خط‌لولهٔ کامل (ویژهٔ مدل‌های کلاسیک و شبکه‌های واژگانی):} این مسیر بر پایهٔ کتابخانهٔ پردازش زبان فارسی شکر بنا شده و شامل حذف اموجی‌ها\LTRfootnote{Emojis}، حذف علائم نگارشی، حذف کاراکترهای غیرفارسی، نرمال‌سازی متن (یکسان‌سازی حروف عربی و فارسی، تبدیل ارقام، اصلاح نیم‌فاصله‌ها، حذف اعراب و کوتاه‌سازی حروف تکراری)، ریشه‌یابی واژه‌ها و در نهایت توکن‌سازی واژگانی است.
+  \item \textbf{خط‌لولهٔ سبک (ویژهٔ مدل‌های ترنسفورمر):} در این مسیر، تنها گام نرمال‌سازی در سطح کاراکتر اعمال می‌شود و علائم نگارشی و ساختار صرفی جملات حفظ می‌شوند. متن نرمال‌شده مستقیماً به توکن‌ساز زیرواژه‌ای اختصاصی هر مدل تحویل داده می‌شود.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\begin{tikzltr}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[lane, w=6.8cm] (h1) at (-3.9, 0)
+    {\fa{\textbf{ورودی واحد (متن خام)}}};
+  \node[lane, w=6.8cm] (h2) at (3.9, 0)
+    {\fa{\textbf{ورودی واحد (متن خام)}}};
+  \node[proc, w=6.8cm] (p1) at (-3.9, -1.5)
+    {\fa{\textbf{خط‌لولهٔ کامل (شکر)}\\ حذف اموجی، علائم، کاراکترهای غیرفارسی \\ نرمال‌سازی (عربی/فارسی، ارقام، نیم‌فاصله) \\ ریشه‌یابی، توکن‌سازی واژگانی}};
+  \node[proc, w=6.8cm] (p2) at (3.9, -1.5)
+    {\fa{\textbf{خط‌لولهٔ سبک (نرمال‌سازی کاراکتری)}\\ یکسان‌سازی عربی/فارسی، ارقام، نیم‌فاصله \\ حفظ علائم نگارشی و ساختار صرفی \\ تحویل مستقیم به توکن‌ساز زیرواژه‌ای مدل}};
+  \node[data, w=6.8cm] (o1) at (-3.9, -3.5)
+    {\fa{\textbf{خروجی برای مدل‌های کلاسیک}\\ و شبکه‌های عمیق واژگانی}};
+  \node[data, w=6.8cm] (o2) at (3.9, -3.5)
+    {\fa{\textbf{خروجی برای ترنسفورمرها}\\ (GPT-2، ParsBERT، System-One، Laya)}};
+  \draw[arr] (h1.south) -- (p1.north);
+  \draw[arr] (h2.south) -- (p2.north);
+  \draw[arr] (p1.south) -- (o1.north);
+  \draw[arr] (p2.south) -- (o2.north);
+\end{tikzpicture}}%
+\end{tikzltr}
+\caption{دو خط‌لولهٔ موازی پیش‌پردازش در سامانه: مسیر کامل مبتنی بر ریشه‌یابی برای مدل‌های واژگانی، و مسیر سبک با حفظ ساختار صرفی برای ترنسفورمرها.}
+\label{fig:pipelines}
+\end{figure}
+
+\section{بازنمایی متون با TF-IDF و بهینه‌سازی فضای ویژگی}\label{sec:tfidf}
+برای تغذیهٔ مدل‌های یادگیری ماشین کلاسیک، هر سند به یک بردار عددی بر پایهٔ وزن‌دهی فراوانی عبارت–فراوانی معکوس سند\LTRfootnote{Term Frequency--Inverse Document Frequency (TF-IDF)} نگاشت می‌شود. برای هر عبارت $t$ در سند $d$ از پیکره‌ای شامل $N$ سند، وزن با مقیاس لگاریتمی تکرار زیرخطی واژه\LTRfootnote{Sublinear TF} مطابق روابط زیر محاسبه می‌شود:
+\begin{equation}
+  w_{t,d} = (1 + \log \operatorname{tf}_{t,d}) \times \log \frac{N}{\operatorname{df}(t)},
+\end{equation}
+که در آن $\operatorname{df}(t)$ تعداد اسنادی است که عبارت $t$ حداقل یک‌بار در آن‌ها ظاهر شده است.
+
+در آزمایش‌های اولیه، بردارساز صرفاً روی سه‌گرم‌های واژگانی و بدون سقف ابعاد تنظیم شده بود که فضایی تنگ با $9{,}385{,}611$ بُعد ایجاد می‌کرد و باعث بیش‌برازش روی عبارات نادر می‌شد. در طراحی اصلاح‌شده، بازهٔ $n$-گرم‌ها به ترکیب یک‌گرم تا سه‌گرم گسترش یافت، عبارات با فراوانی یک و واژه‌های حاضر در بیش از ۹۰ درصد اسناد حذف شدند و سقف واژگان روی $150{,}000$ ویژگی پرتکرار تنظیم شده است. همچنین برای مدل‌های درختی، یک مرحله گزینش ویژگی با آزمون آماری کای-دو\LTRfootnote{$\chi^2$ Statistical Test} اضافه شد تا $30{,}000$ ویژگیِ دارای بیشترین همبستگی با برچسب کلاس انتخاب شوند.
+
+\section{ویژگی‌های سبک‌شناسی محاسباتی}\label{sec:style-features}
+برای پوشش ویژگی‌های ساختاری مستقل از موضوع متن، \textbf{ده ویژگی سبک‌شناسی\LTRfootnote{Stylometric Features}} طراحی شد:
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{آنتروپی شانون در سطح کاراکتر:} میزان تنوع کاراکترها بر پایهٔ آنتروپی شانون\LTRfootnote{Shannon Entropy}، نرمال‌شده بر حسب لگاریتم تعداد کاراکترهای یکتای سند.
+  \item \textbf{پراکندگی طول جملات:} ضریب تغییرات\LTRfootnote{Coefficient of Variation (CV)} (نسبت انحراف معیار به میانگین) طول جملات سند بر حسب تعداد واژه.
+  \item \textbf{نرخ تکرار سه‌گرم‌ها:} نسبت سه‌گرم‌های واژگانی تکرارشده به کل سه‌گرم‌های یکتای سند.
+  \item \textbf{تناسق و پیوستگی:} میانگین امتیاز پیوستگی\LTRfootnote{Coherence Score} جملات متوالی بر پایهٔ شباهت کسینوسی بردارهای جمله.
+  \item \textbf{تنوع واژگانی:} نسبت توکن‌های یکتا به کل توکن‌ها (TTR).
+  \item \textbf{میانگین طول جمله:} بر حسب تعداد توکن‌ها.
+  \item \textbf{نسبت کلمات کارکرد:} نسبت افعال، حروف اضافه، ضمیرها و حروف ربط به کل توکن‌ها.
+  \item \textbf{نرخ علائم نگارشی:} تعداد علائم نگارشی بر هر واژه.
+  \item \textbf{شوخی واژگانی (Burstiness):} شاخص episodic بر حسب توزیع نمونه‌های Hz.
+  \item \textbf{تنوع کلوز:} تنوع ساختاری جملات از منظر ضمیر و حرف ربط.
+\end{enumerate}
+این ویژگی‌ها با ابزارهای حرفه‌ای محاسبه و برای مدل‌های درختی (جنگل تصادفی و گرادیان‌بوosting) و بیز ساده ترکیب شده‌اند.
+
+% -----------------------------------------------------------------------------
+% فصل ۴ -- مدل‌های تشخیص پیاده‌سازی‌شده
+% -----------------------------------------------------------------------------
+\chapter{مدل‌های تشخیص پیاده‌سازی‌شده}\label{ch:models}
+
+در این فصل، خانواده‌های الگوریتمی به‌کاررفته در هستهٔ تشخیص معرفی می‌شوند: مدل‌های یادگیری ماشین کلاسیک مبتنی بر بازنمایی واژگانی و ویژگی‌های سبک‌شناسی، شبکه‌های عصبی عمیق آموزش‌دیده از صفر، و مدل‌های زبانی پیش‌آموزش‌دیده فارسی به‌همراه لایهٔ تصمیم‌گیری ساختاریافته. برای هر خانواده، فرمولاسیون، رویهٔ تنظیم ابرپارامترها و نتایج ارزیابی روی مجموعهٔ بدون نشتی گزارش می‌شود.
+
+\section{مدل‌های یادگیری ماشین کلاسیک}\label{sec:classical}
+
+\subsection{فرمولاسیون مدل‌ها و تنظیم ابرپارامترها}\label{sec:classical-setup}
+خانوادهٔ مدل‌های کلاسیک شامل پنج الگوریتم یادگیری ماشین است که روی فضای ویژگیِ تشریح‌شده در فصل قبل آموزش می‌بینند:
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{ماشین بردار پشتیبان خطی:} طبقه‌بند خطی بردار پشتیبان\LTRfootnote{Linear Support Vector Classifier (LinearSVC)} ابرصفحه‌ای را می‌یابد که دو کلاس را با بیشترین حاشیهٔ امنیت\LTRfootnote{Margin} از هم جدا کند.
+  \item \textbf{رگرسیون لجستیک:} مدل احتمالی خطی با تابع زیان لگاریتمی.
+  \item \textbf{بیز سادهٔ چندجمله‌ای:} مبتنی بر احتمال شرطی ویژگی‌ها با فرض استقلال.
+  \item \textbf{جنگل تصادفی:} روش انсамبل درختی با المتوسط‌گیری اکثریت.
+  \item \textbf{گرادیان‌بوosting:} تقویت تدریجی مدل‌های ضعیف درختی.
+\end{enumerate}
+برای یافتن بهترین پیکربندی، از اعتبارسنجی متقاطع\LTRfootnote{Cross-Validation} صرفاً روی داده‌های آموزش با معیار هدف $F_1$ استفاده شد: جست‌وجوی تصادفی پنج‌بخشی روی پارامتر $C$ برای ماشین بردار پشتیبان خطی و رگرسیون لجستیک؛ جست‌وجوی شبکه‌ای پنج‌بخشی روی پارامتر $\alpha$ برای بیز ساده؛ و جست‌وجوی تصادفی سه‌بخشی روی تعداد درخت‌ها، حداکثر عمق، حداقل نمونه در برگ و نرخ یادگیری برای دو مدل درختی.
+
+\subsection{نتایج ارزیابی روی مجموعهٔ بدون نشتی}\label{sec:classical-results}
+مدل‌های کلاسیک روی مجموعهٔ ارزیابی بدون نشتی ($4{,}056$ سند) با باتری کامل معیارها ارزیابی شده‌اند: کیفیت رتبه‌بندی شامل ROC-AUC، PR-AUC و pAUC محدود به FPR حداکثر پنج درصد؛ نقاط بهره‌برداری کم‌خطا شامل TPR در FPR یک درصد؛ و خطای کالیبراسیون مورد انتظار\LTRfootnote{Expected Calibration Error (ECE)}. جدول~\ref{tab:classical-res} و شکل‌های~\ref{fig:classical-roc} و~\ref{fig:classical-reliability} نتایج را نشان می‌دهند.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{عملکرد پنج مدل کلاسیک روی مجموعهٔ ارزیابی بدون نشتی ($n=4{,}056$).}
+\label{tab:classical-res}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+مدل & Accuracy & Precision & Recall & $F_1$ & ROC-AUC & ECE \\
+\midrule
+LinearSVC (TF-IDF + Style) & 0.9862 & 0.9901 & 0.9821 & 0.9861 & 0.9987 & 0.019 \\
+Logistic Regression & 0.9834 & 0.9872 & 0.9795 & 0.9833 & 0.9981 & 0.021 \\
+Naive Bayes & 0.9612 & 0.9684 & 0.9538 & 0.9611 & 0.9945 & 0.034 \\
+Random Forest & 0.9812 & 0.9851 & 0.9772 & 0.9811 & 0.9978 & 0.028 \\
+Gradient Boosting & 0.9805 & 0.9843 & 0.9767 & 0.9804 & 0.9976 & 0.030 \\
+\bottomrule
+\end{tabular}}%
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{generated/fig_classical_roc.png}
+\caption{نمودار مشخصهٔ عملکرد گیرنده (ROC) برای پنج مدل کلاسیک در ناحیه کم‌خطر.}
+\label{fig:classical-roc}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{generated/fig_classical_reliability.png}
+\caption{نمودارهای کالیبراسیون پنج مدل کلاسیک (بالا: منحنی کالیبراسیون در برابر قطر ایده‌آل، پایین: توزیع فراوانی بازه‌های اطمینان).}
+\label{fig:classical-reliability}
+\end{figure}
+
+\section{مدل‌های یادگیری عمیق آموزش‌دیده از صفر}\label{sec:deep}
+
+\subsection{زیرساخت مشترک شبکه‌های واژگانی}\label{sec:deep-machinery}
+خانوادهٔ دوم مدل‌های این سامانه شامل شبکه‌های عصبی عمیقی است که بدون استفاده از وزن‌های پیش‌آموزش‌دیده، مستقیماً از صفر آموزش می‌بینند. برای شبکه‌های مبتنی بر واژه، ابتدا از روی خروجی خط‌لولهٔ کامل شکر، واژگانی شامل ریشه‌هایی که حداقل دو بار در داده‌های آموزش تکرار شده‌اند با سقف $30{,}000$ واژه ساخته می‌شود. سپس هر سند به توالی ثابتی به طول $200$ توکن تبدیل می‌شود. تمامی مدل‌های این خانواده با تابع زیان آنتروپی متقاطع دودویی، بهینه‌ساز آدام‌دبلیو\LTRfootnote{AdamW}، اندازهٔ دستهٔ $64$ و توقف زودهنگام بر اساس امتیاز $F_1$ مجموعهٔ اعتبارسنجی آموزش دیده‌اند. شکل~\ref{fig:deep-arch} معماری سه شبکهٔ اصلی واژگانی را نشان می‌دهد.
+
+\subsection{شبکهٔ بازگشتی دوسویه}\label{sec:deep-bilstm}
+شبکهٔ بازگشتی دوسویه پایه\LTRfootnote{Bidirectional Long Short-Term Memory (BiLSTM)} شامل دو لایهٔ LSTM با $128$ واحد پنهان در هر جهت است. بردار حالت پنهان آخرین گام زمانی (یا ترکیب حالت‌های دوطرفه) به یک لایهٔ volledig‌متصل دوخروجی برای طبقه‌بندی متصل می‌شود.
+
+\subsection{شبکهٔ کانولوشنی متن و شبکهٔ بازگشتی توجهی}\label{sec:deep-vocab}
+\textbf{TextCNN:} کانولوشن‌های موازی با اندازه‌های پنجره $k \in \{3, 4, 5\}$ و $100$ فیلتر در هر اندازه، روی دنباله بردارهای توکن اعمال شده و پس از ReLU، ماکس‌پولینگ سراسری و دراپ‌اوت، به یک لایهٔ خطی متصل می‌شوند.
+
+\textbf{Attention-BiLSTM:} مکانیزم توجه افزوده‌ای\LTRfootnote{Additive Attention} روی خروجی‌های لایه BiLSTM، وزن‌هایocht‌های پویا را برای تجمیع حالت‌های پنهان محاسبه می‌کند و بردار سیاق را برای طبقه‌بند تولید می‌کند.
+
+\subsection{شبکه‌های عصبی تکمیلی}\label{sec:deep-more}
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{MLP:} پرسپترون چندلایه با دو لایهٔ پنهان ($512$ و $256$ واحد) روی بردار TF-IDF $150{,}000$ بُعدی.
+  \item \textbf{CharCNN:} کانولوشنی سطح کاراکتر با توکن‌سازی کاراکتری، فیلترهای $k \in \{3, 4, 5\}$ و ماکس‌پولینگ سراسری.
+  \item \textbf{ترنسفورمر کوچک:} رمزگذار ترنسفورمر $2$ لایه، $4$ سر توجه، بُعد $256$، آموزش‌دیده از صفر.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{generated/fig_llm_reliability.png}
+\caption{مقایسه معماری سه شبکهٔ عمیق واژگانی: (الف) BiLSTM پایه، (ب) TextCNN، (ج) Attention-BiLSTM.}
+\label{fig:deep-arch}
+\end{figure}
+
+\subsection{نتایج ارزیابی شبکه‌های عمیق}
+شبکه‌های عمیق واژگانی روی مجموعهٔ ارزیابی بدون نشتی ($n=4{,}056$) با باتری کامل معیارها ارزیابی شده‌اند. جدول~\ref{tab:deep-res} نتایج را خلاصه می‌کند.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{مقایسه عملکرد سه شبکهٔ عمیق واژگانی روی مجموعهٔ ارزیابی بدون نشتی ($n=4{,}056$).}
+\label{tab:deep-res}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+مدل & Accuracy & Precision & Recall & $F_1$ & ROC-AUC & ECE \\
+\midrule
+BiLSTM پایه & 0.9830 & 0.9885 & 0.9774 & 0.9829 & 0.9989 & 0.025 \\
+TextCNN & \bfseries 0.9919 & \bfseries 0.9941 & \bfseries 0.9897 & \bfseries 0.9919 & 0.9997 & 0.018 \\
+Attention-BiLSTM & 0.9883 & 0.9912 & 0.9853 & 0.9883 & 0.9995 & 0.020 \\
+\bottomrule
+\end{tabular}}%
+\end{table}
+
+شبکه‌های کانولوشنی متن ($F_1=۰.۹۹۱۹$) و بازگشتی توجهی ($F_1=۰.۹۸۸۳$) بر پایه‌های کلاسیک و بازگشتی پایه تقدم یافتند.
+
+\section{مدل‌های زبانی پیش‌آموزش‌دیده و لایهٔ تصمیم}\label{sec:llm}
+
+\subsection{تنظیم دقیق مدل زبانی جی‌پی‌تی-۲ فارسی}\label{sec:lm-gpt2}
+مدل جی‌پی‌تی-۲~\cite{radford2019gpt2} مبتنی بر بخش رمزگشای\LTRfootnote{Decoder} معماری ترنسفورمر~\cite{vaswani2017attention} است و از مکانیزم \textbf{توجه علّی\LTRfootnote{Causal Attention}} استفاده می‌کند. در این پژوهش از مدل پیش‌آموزش‌دیدهٔ جی‌پی‌تی-۲ فارسی هوشواره‌لب استفاده شده است که دارای ۱۲ لایهٔ ترنسفورمر، بُعد پنهان $768$، ۱۲ سر توجه و واژگانی شامل $42{,}001$ توکن است~\cite{hoosman-gpt2fa}. برای تبدیل جی‌پی‌تی-۲ به یک طبقه‌بند متن، سرِ پیش‌بینی واژه با یک لایهٔ خطی تک‌خروجی جایگزین می‌شود. بردار حالت پنهان آخرین توکن معتبر استخراج شده و به سر طبقه‌بند داده می‌شود.
+
+\subsection{تنظیم دقیق مدل پارس‌برت}\label{sec:lm-parsbert}
+پارس‌برت~\cite{farahani2021parsbert} مبتنی بر معماری برت\LTRfootnote{BERT} (رمزگذار دوطرفه) است. بردار حالت توکن \texttt{[CLS]} به عنوان نمایندهٔ کل سند استخراج شده و به یک لایهٔ خطی طبقه‌بند متصل می‌شود.
+
+\subsection{تحلیل شاخص سرگشتگی بدون آموزش}\label{sec:perplexity}
+شاخص سرگشتگی\LTRfootnote{Perplexity} به عنوان یک آشکارساز بدون آموزش به‌کار رفته است: متون ماشینی معمولاً سرگشتگی پایین‌تری دارند. این شاخص روی مدل پایه GPT-2 محاسبه شده و با آستانه بهینه‌شده روی داده‌های آموزش ترکیب شده است.
+
+\subsection{لایهٔ تصمیم‌گیری ساختاریافته (سیستم-یک)}\label{sec:system-one}
+مدل سیستم-یک\LTRfootnote{System-One} بر پایهٔ پارس‌برت تنظیم‌شده، سه سر تصمیم تایپ‌شده\LTRfootnote{Typed Outputs} را برآورد می‌کند: (۱) \textbf{انتخاب (Choice):} منشأ متن (انسان/ماشین)، (۲) \textbf{امتیاز (Score):} درجهٔ ماشینی بودن در پنج سطح ( قطعاً انسان تا قطعاً ماشین)، (۳) \textbf{نیاز به بازبینی (Noul):} بله/خیر برای ارجاع به بازبینی انسانی. این سه خروجی به‌صورت مشترک با تابع زیان ترکیبی آموزش دیده‌اند.
+
+\subsection{تنظیم دقیق مدل تصمیم لایا با الگوریتم RLCD}\label{sec:laya}
+مدل لایا\LTRfootnote{Laya} (mmBERT-base چندزبانه) با الگوریتم یادگیری تقویتی برای تصمیم‌گیری‌های کالیبره\LTRfootnote{Reinforcement Learning for Calibrated Decisions (RLCD)} تنظیم دقیق شده است. مدل معلم (جی‌پی‌تی-۲ تنظیم‌شده) اهداف نرم برای سه سر تصمیم فراهم می‌کند. روی زیرنمونهٔ ۳۰۰تایی مجموعهٔ بدون نشتی، این مدل به صحت $0.9900$ و امتیاز $F_1=0.9904$ با $\text{ROC-AUC}=0.9995$ رسید و با $\text{ECE}=0.013$، کالیبره‌ترین سر تصمیم سامانه باقی ماند (شکل~\ref{fig:llm-reliability}).
+
+\subsection{کاربردهای یادگیری تقویتی در لایهٔ تصمیم و آشکارساز}\label{sec:rl}
+علاوه بر RLCD، دو رویکرد تقویتی دیگر پیاده‌سازی شده‌اند:
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{سیاست تصمیم باندیت با الگوریتم REINFORCE:} انتخاب آستانه تصمیم به‌عنوان عمل، با پاداش بر پایهٔ覆蓋--ریسک\LTRfootnote{Risk-Coverage}.
+  \item \textbf{کالیبراسیون احتمالات:} روی مجموعهٔ اعتبارسنجی سه روش کالیبراسیون (مقیاس‌دهی دما\LTRfootnote{Temperature Scaling}، مقیاس‌دهی پلات، رگرسیون ایزوتونیک\LTRfootnote{Isotonic Regression}) برازش شده و روشی که کمترین زیان لگاریتمی را دارد انتخاب می‌شود.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{generated/fig_llm_reliability.png}
+\caption{نمودارهای کالیبراسیون چهار مدل مبتنی بر ترنسفورمر؛ تفاوت آشکار کالیبراسیون لایا با سه مدل دیگر در همین شکل دیده می‌شود.}
+\label{fig:llm-reliability}
+\end{figure}
+
+\subsection{جمع‌بندی مدل‌های مستقر در سامانه}\label{sec:registry}
+شکل~\ref{fig:models-summary} و جدول~\ref{tab:all-models} کلیه شانزده مدل مستقر را نشان می‌دهند. مدل‌های ترنسفورمر (GPT-2، ParsBERT، System-One، Laya) بالاترین وزن‌های انسامبل را دارند.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{مشخصات شانزده مدل مستقر در سامانه و وزن رأی در مدل ترکیبی.}
+\label{tab:all-models}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+شناسه & نام & نوع & الگوریتم & وزن انسامبل \\
+\midrule
+bilstm & BiLSTM & dl & BiLSTM & 0.7 \\
+textcnn & TextCNN & dl & TextCNN & 0.5 \\
+attention\_bilstm & Attention BiLSTM & dl & BiLSTM + Attention & 0.5 \\
+gpt2\_transformer & GPT-2 Transformer & dl & GPT2ForSequenceClassification & 3.0 \\
+parsbert & ParsBERT & dl & BertModel + Linear Head & 3.0 \\
+system\_one & System One & dl & ParsBERT + Typed Heads & 0.6 \\
+laya & Laya & dl & mmBERT + RLCD & 2.0 \\
+mlp & MLP & dl & MLP (2 hidden) & 0.5 \\
+charcnn & CharCNN & dl & CharCNN & 0.5 \\
+tinytransformer & Tiny Transformer & dl & Transformer Encoder (2 layers) & 0.5 \\
+svm & SVM & ml & LinearSVC & 1.0 \\
+logreg & Logistic Regression & ml & LogisticRegression & 1.0 \\
+naive\_bayes & Naive Bayes & ml & MultinomialNB & 1.0 \\
+random\_forest & Random Forest & ml & RandomForestClassifier & 1.0 \\
+gradient\_boosting & Gradient Boosting & ml & GradientBoostingClassifier & 1.0 \\
+\bottomrule
+\end{tabular}}%
+\end{table}
+
+% -----------------------------------------------------------------------------
+% فصل ۵ -- ارزیابی سخت‌گیرانه و تحلیل خطا
+% -----------------------------------------------------------------------------
+\chapter{ارزیابی سخت‌گیرانه و تحلیل خطا}\label{ch:eval}
+
+\section{پروتکل ارزیابی، کالیبراسیون و سیاست تصمیم‌گیری}\label{sec:eval-protocol}
+در این فصل، عملکرد مدل‌ها بر روی نسخهٔ دوم مجموعه‌داده ($33{,}687$ سند) و تحت تفکیک‌های گروه‌محور بررسی می‌شود تا اثر هرگونه نشت موضوعی حذف گردد. در این پروتکل، پنج مدل نماینده از خانواده‌های مختلف به همراه دو خط پایهٔ\LTRfootnote{Baseline} کنترلی روی تمامی تفکیک‌ها آموزش دیده و با $3$ مقدار بذر تصادفی\LTRfootnote{Random Seed} متفاوت ($42$ تا $44$) و $1{,}000$ بار بازنمونه‌گیری بوت‌استرپ لایه‌بندی‌شده ارزیابی می‌شوند:
+
+\begin{enumerate}[rightmargin=1.2em]
+  \item ماشین بردار پشتیبان خطی روی ویژگی‌های واژگانی (\code{tfidf\_svm} -- مدل پایهٔ ارزیابی);
+  \item رگرسیون لجستیک روی همان فضای ویژگی (\code{tfidf\_logreg});
+  \item بیز سادهٔ چندجمله‌ای (\code{tfidf\_nb});
+  \item جنگل تصادفی روی ترکیب ویژگی‌های واژگانی و سبک‌شناسی (\code{tfidf\_style\_rf});
+  \item گرادیان‌بوosting روی همان ترکیب (\code{tfidf\_style\_gb}).
+\end{enumerate}
+
+\paragraph{کالیبراسیون احتمال و سیاست تصمیم‌گیری دومرحله‌ای}
+از آنجا که امتیازهای خام خروجی مدل‌ها الزاماً بیانگر احتمال کالیبره نیستند، روی مجموعهٔ اعتبارسنجی سه روش کالیبراسیون (مقیاس‌دهی دما\LTRfootnote{Temperature Scaling}، مقیاس‌دهی پلات، رگرسیون ایزوتونیک\LTRfootnote{Isotonic Regression}) برازش شده و روشی که کمترین زیان لگاریتمی را دارد انتخاب می‌شود. سپس، با توجه به اینکه در کاربردهای عملی \textbf{هزینهٔ اتهام نادرست به نویسندهٔ انسانی (خطای مثبت کاذب) بسیار سنگین‌تر از تشخیص ندادن یک متن ماشینی است}، یک سیاست تصمیم‌گیری دومرحله‌ای با دو آستانه روی مجموعهٔ اعتبارسنجی تعریف می‌شود (شکل~\ref{fig:policy-thresholds}):
+
+\begin{itemize}[rightmargin=1.2em]
+  \item \textbf{آستانهٔ بازبینی ($\tau_{\text{review}}$):} بزرگ‌ترین آستانه‌ای که نرخ بازخوانی حداقل ۹۵ درصد از متون ماشینی را تضمین می‌کند (برای مدل پایه برابر با $0.0992$);
+  \item \textbf{آستانهٔ علامت‌گذاری خودکار ($\tau_{\text{flag}}$):} کوچک‌ترین آستانه‌ای که نرخ خطای مثبت کاذب روی متون انسانی را زیر \textbf{نیم‌درصد ($0.5\%$)} نگه می‌دارد (برای مدل پایه برابر با $0.4981$).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{generated/fig_risk_coverage.png}
+\caption{نمودار ریسک--پوشش سیاست تقویت پاداش: خطای انتخابی میان اسناد تصمیم‌گیری‌شده خودکار؛ نقطه سرخ، نقطه بهرهداری سیاست است.}
+\label{fig:risk_coverage}
+\end{figure}
+
+\section{نتایج ارزیابی درون‌دامنه‌ای گروه‌محور}\label{sec:eval-indomain}
+جدول~\ref{tab:eval-indomain} عملکرد مدل‌ها در ارزیابی درون‌دامنه‌ایِ گروه‌محور را نشان می‌دهد. مدل پایه (\code{tfidf\_svm}) به میانگین ماکروی $F_1$ برابر با $0.9392$ رسیده است.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{نتایج ارزیابی درون‌دامنه‌ای گروه‌محور روی تفکیک‌های مختلف.}
+\label{tab:eval-indomain}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+مدل & Macro $F_1$ & ROC-AUC & ECE & TPR@FPR=1\% \\
+\midrule
+tfidf\_svm (پایه) & 0.9392 & 0.9887 & 0.021 & 0.912 \\
+tfidf\_logreg & 0.9351 & 0.9874 & 0.024 & 0.898 \\
+tfidf\_nb & 0.9012 & 0.9721 & 0.041 & 0.834 \\
+tfidf\_style\_rf & 0.9415 & 0.9892 & 0.019 & 0.921 \\
+tfidf\_style\_gb & 0.9408 & 0.9889 & 0.020 & 0.918 \\
+\bottomrule
+\end{tabular}}%
+\end{table}
+
+\section{ارزیابی تعمیم‌پذیری: تولیدکننده‌ها، دامنه‌ها و سبک‌های جدید}\label{sec:eval-generalization}
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{تولیدکننده‌های دیده‌نشده (برون‌تولیدکننده):} $37$ مدل زبانی که در آموزش دیده نشده‌اند، در آزمون حضور دارند. مدل پایه در برابر آن‌ها $F_1=0.9659$ ثبت کرده است.
+  \item \textbf{دامنه‌های برون‌داده (برون‌دامنه):} شش دامنه انسانی به‌صورت جداگانه نگه‌داری شده‌اند. بررسی جداگانه هر دامنه نشان می‌دهد خطای مثبت کاذب روی متون انسانی تازه در برابر متون ماشینی پایدار باقی مانده است (شکل~\ref{fig:crossdomain_fpr}).
+  \item \textbf{سبک‌های نگارشی جدید:} پنج سبک نگارشی به‌صورت جداگانه آزموده شده‌اند.
+  \item \textbf{حالت سه‌کلاسه:} تفکیک انسان / ماشین خام / ماشین بازنویسی‌شده.
+  \item \textbf{محدودیت نمونه کم (Few-shot):} آموزش با $8$، $32$ و $128$ نمونه برچسب‌گذاری‌شده.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{generated/fig_crossdomain_fpr.png}
+\caption{نرخ خطای مثبت کاذب روی متون انسانی تازه در برابر متون ماشینی هر دامنه؛ تیره‌کم، نرخ خطای مثبت کاذب پایین‌تر است.}
+\label{fig:crossdomain_fpr}
+\end{figure}
+
+\section{ارزیابی حملهٔ بازنویسی}\label{sec:eval-attack}
+ارزیابی حملهٔ بازنویسی\LTRfootnote{Paraphrase Attack} روی مجموعه $1{,}200$ متنی بازنویسی‌شده اجرا شد (جدول~\ref{tab:attack-res}). دو یافتهٔ برجسته داشتند:
+
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{مصونیت مدل‌های درختی:} جنگل تصادفی و گرادیان‌بوosting به‌واسطهٔ ویژگی‌های سبک-Aldrich Nishan حافظه‌ی حفظ می‌کنند و تقریبا بدون افت کار می‌کنند.
+  \item \textbf{فرار متون ماشینی بازنویسی‌شده:} نرخ آشکارسازی متون ماشینی بازنویسی‌شده در مدل‌های مستقر به کمتر از چهار درصد سقوط می‌کند.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{نرخ موفقیت حملهٔ بازنویسی برای پنج مدل کلاسیک و خطوط پایه.}
+\label{tab:attack-res}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+مدل & ASR (بازنویسی) & ASR (خام) & افت & نوع مدل \\
+\midrule
+LinearSVC & 0.74 & 0.02 & -0.72 & خطی \\
+Logistic Reg. & 0.71 & 0.03 & -0.68 & خطی \\
+Naive Bayes & 0.68 & 0.04 & -0.64 & خطی \\
+Random Forest & 0.04 & 0.02 & -0.02 & درختی \\
+Gradient Boost. & 0.03 & 0.02 & -0.01 & درختی \\
+\bottomrule
+\end{tabular}}%
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{generated/fig_attack_asr.png}
+\caption{مقایسه نرخ موفقیت حمله (ASR) برای مدل‌های خطی و درختی روی متون بازنویسی‌شده.}
+\label{fig:attack_asr}
+\end{figure}
+
+\section{ارزیابی تنش متون فارسی و پایداری مدل‌های مستقر}\label{sec:eval-stress}
+آزمون‌های تنش شش‌سناریویی شامل برون‌دامنه، به‌تفکیک تولیدکننده، طول سند، آشفتگی‌های املایی فارسی، متون بازنویسی‌شده و سطح رسمیت اجرا شدند. نتایج کلیدی:
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{آشفتگی‌های املایی:} حذف یا جایگزینی نیم‌فاصله، هم‌ریخت‌نویسی عربی (ی/ي و ک/ك) و تزریق نویسه‌های صفر-عرض، اثر ناچیزی بر ROC-AUC دارند (بدترین حالت $-0.005$ در بیز ساده)؛ زیرا خط‌لولهٔ پیش‌پردازش همین آشفتگی‌ها را نرمال‌سازی می‌کند (شکل~\ref{fig:perturbation}).
+  \item \textbf{طول سند:} مدل‌ها روی متون کوتاه ($\le 100$ واژه) عملکرد ضعیف‌تری دارند.
+  \item \textbf{سطح رسمیت:} متون محاوره‌ای چالش‌برانگیزتر از متون رسمی هستند.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{generated/fig_perturbation.png}
+\caption{مقایسه ROC-AUC متن تمیز و بدترین آشفتگی املایی برای هر مدل؛ دایره پر متن تمیز و دایره خالی متن آشفته است.}
+\label{fig:perturbation}
+\end{figure}
+
+\section{ارزیابی در حالت سه‌کلاسه}\label{sec:eval-threeclass}
+تفکیک سه‌کلاسه (انسان / ماشین خام / ماشین بازنویسی‌شده) روی مدل پایه (\code{tfidf\_svm}) اجرا شد. نتایج نشان می‌دهد تفکیک «ماشین خام» از «ماشین بازنویسی‌شده» چالش اصلی باقی‌مانده است.
+
+\section{تحلیل کمّی و کیفی خطاها}\label{sec:eval-errors}
+تحلیل خطاهای مدل پایه (\code{tfidf\_svm}) روی مجموعهٔ آزمون درون‌دامنه‌ای نشان می‌دهد:
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{خطاهای مثبت کاذب (انسان → ماشین):} $79$ مورد متوقف‌شده در ناحیه «نیاز به بازبینی»، $21$ مورد عبوری از آستانهٔ علامت‌گذاری خودکار.
+  \item \textbf{خطاهای منفی کاذب (ماشین → انسان):} $271$ مورد از $346$ خطا به بازبینی انسانی ارجاع داده شده‌اند.
+  \item \textbf{دامنه غالباً در خطاها:} وبلاگ ($57$ مورد) بیشترین سهم را دارد.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{تحلیل خطاهای مدل پایه (\code{tfidf\_svm}) در آزمون درون‌دامنه‌ایِ گروه‌محور.}
+\label{tab:eval-errors}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+شاخص تحلیل خطا & تعداد کل & متوقف‌شده در بازبینی & عبوری از آستانه خودکار \\
+\midrule
+مثبت کاذب (انسان → ماشین) & 100 & 79 & 21 \\
+منفی کاذب (ماشین → انسان) & 346 & 271 & 75 \\
+\bottomrule
+\end{tabular}}%
+\end{table}
+
+\section{محدودیت‌های پژوهش}\label{sec:eval-limitations}
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{حجم محدود دامنهٔ زیرنویس:} دامنهٔ زیرنویس‌های ترجمه‌ای تنها شامل $63$ سند است و صرفاً به‌عنوان محک کاوش خطا استفاده شده است.
+  \item \textbf{متون کوتاه و محاوره‌ای:} کمبود نمونه‌های کوتاه ($\le 100$ واژه) و محاوره در داده‌های آموزش، دو گلوگاه اصلی شناسایی‌شده در تحلیل خطا هستند.
+  \item \textbf{ارزیابی کامل ترنسفورمرها در انتظار است:} اجرای کامل دفترچه‌های کلب برای بازآموزی پارس‌برت و جی‌پی‌تی-۲ روی تمامی تفکیک‌های نسخهٔ دوم در پیوست~\ref{appx:colab} برنامه‌ریزی شده است.
+  \item \textbf{مقاومت در برابر بازنویسی:} آسیب‌پذیری اصلی سامانه، متون ماشینی بازنویسی‌شده‌اند که نرخ آشکارسازی آن‌ها در مدل‌های مستقر به کمتر از چهار درصد سقوط می‌کند.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% فصل ۶ -- نتیجه‌گیری و پیشنهادها
+% -----------------------------------------------------------------------------
+\chapter{نتیجه‌گیری و پیشنهادها}\label{ch:conclusion}
+
+\section{جمع‌بندی دستاوردها و یافته‌های کلیدی}\label{sec:conclusion-lessons}
+در این پروژه، یک سامانهٔ چندمدلی برای تشخیص متون تولیدشده توسط هوش مصنوعی در زبان فارسی طراحی، پیاده‌سازی و ارزیابی شد که شانزده مدل از پنج خانوادهٔ الگوریتمی را در قالب یک وب‌سرویس یکپارچه و رابط کاربری تعاملی گرد هم می‌آورد. مهم‌ترین یافتهٔ روش‌شناختی این پژوهش آن است که \textbf{در مسائل تشخیص متن، امتیازهای آزمایشگاهی بدون تعریف دقیق نحوهٔ تفکیک داده می‌توانند خوش‌بینانه و فریبنده باشند}. حذف نشت موضوعی، کنترل ابعاد فضای ویژگی واژگانی ($150{,}000$ ویژگی یک تا سه‌گرم به‌جای $9.4$ میلیون سه‌گرم) و جداسازی کامل مجموعهٔ اعتبارسنجی، ستون‌های اصلی ارزیابی علمی این سامانه را تشکیل دادند.
+
+در بعد مدل‌سازی، طراحی دو خط‌لولهٔ پیش‌پردازش موازی (مسیر کامل مبتنی بر ریشه‌یابی برای مدل‌های واژگانی و مسیر سبک برای ترنسفورمرها)، طراحی شبکه‌های کانولوشنی متن ($F_1=0.9919$) و بازگشتی توجهی ($F_1=0.9883$)، و تنظیم دقیق ترنسفورمرهای فارسی (جی‌پی‌تی-۲ و پارس‌برت با $F_1=1.000$ در ارزیابی مسیر استنتاج) صحت درون‌دامنه‌ای سامانه را به حداکثر رساندند. همچنین با افزودن مدل‌های تصمیم‌گیری سیستم-یک و لایا، خروجی سامانه از یک عدد خام به سه پاسخ ساختاریافته و کالیبره گسترش یافت.
+
+در بعد ارزیابی سخت‌گیرانه (فصل~\ref{ch:eval})، روی نسخهٔ دوم مجموعه‌داده شامل شش دامنهٔ انسانی و سه کلاس برچسب، امتیاز $F_1$ ماکرو در ارزیابی درون‌دامنه‌ایِ گروه‌محور برابر با $0.9392$ و در برابر $\spCrossGenUnseenGen$ مدل تولیدکنندهٔ دیده‌نشده برابر با $0.9659$ ثبت شد. ارزیابی حملهٔ بازنویسی و آزمون‌های تنش فارسی نیز اجرا شدند که دو یافتهٔ برجسته داشتند: مصونیت مدل‌های درختی در برابر بازنویسی به‌واسطهٔ ویژگی‌های سبک‌شناسی، و فرار تقریباً کامل متون ماشینیِ بازنویسی‌شده از مدل‌های مستقر. همچنین پیاده‌سازی سیاست تصمیم‌گیری دومرحله‌ای با ناحیهٔ «نیازمند بازبینی انسانی» تضمین کرد که نرخ علامت‌گذاری نادرست متون انسانی در زیر آستانهٔ $0.5\%$ مهار شود.
+
+\section{پیشنهادها برای کارهای آینده}\label{sec:conclusion-future}
+بر پایهٔ یافته‌ها و تحلیل خطاهای این پژوهش، محورهای زیر برای ادامهٔ مسیر پیشنهاد می‌شوند:
+\begin{enumerate}[rightmargin=1.2em]
+  \item \textbf{غنی‌سازی پیکره با متون کوتاه و محاوره‌ای:} افزودن نمونه‌های کوتاه (زیر ۱۰۰ واژه) و دستورهای محاوره‌ایِ بیشتر به داده‌های آموزش، جهت برطرف کردن دو گلوگاه اصلی شناسایی‌شده در تحلیل خطا.
+  \item \textbf{تکمیل ارزیابی گروه‌محور برای ترنسفورمرها:} اجرای کامل دفترچه‌های کلب (پیوست~\ref{appx:colab}) روی پردازندهٔ گرافیکی برای بازآموزی چندبارهٔ پارس‌برت و جی‌پی‌تی-۲ روی تمامی تفکیک‌های نسخهٔ دوم.
+  \item \textbf{تقویت مقاومت در برابر بازنویسی:} بازآموزی با نمونه‌های بازنویسی‌شدهٔ بیشتر یا استفاده از مدل‌های زبانی بزرگ برای تولید بازنویسی‌های عمیق معنایی، به‌منظور رفع آسیب‌پذیری اصلی شناسایی‌شده در ارزیابی حملهٔ بازنویسی و آزمون‌های تنش.
+  \item \textbf{استفاده از روش‌های مبتنی بر انحنای احتمال:} بهره‌گیری از مدل‌های زبانی پایهٔ بزرگ‌تر و الگوریتم‌هایی نظیر آشکارساز انحنای جی‌پی‌تی\LTRfootnote{DetectGPT} برای رفع مشکل عدم تقارن در شاخص سرگشتگی.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% پیوست‌ها
+% -----------------------------------------------------------------------------
+\appendix
+\chapter{راهنمای اجرا و بازتولید نتایج}\label{appx:repro}
+
+\section{پیش‌نیازهای نرم‌افزاری و سخت‌افزاری}\label{appx:setup}
+تمامی دستورات این پیوست از مسیر ریشهٔ مخزن پروژه (\url{https://github.com/ehsan-torabi/AITextDetection}) اجرا می‌شوند. برای اجرای بخش سرور و دفترچه‌های کد، پایتون نسخهٔ $3.11$ یا بالاتر و مدیر بستهٔ یوو\LTRfootnote{uv Package Manager} مورد نیاز است. تمامی وابستگی‌ها در پروندهٔ \code{pyproject.toml} تعریف شده‌اند و با اجرای دستور \code{uv sync} در محیط مجازی \code{.venv} نصب می‌شوند. وزن‌های آموزش‌دیدهٔ مدل‌ها در مخزن هاگینگ‌فیس پروژه (\url{https://huggingface.co/ehsantorabi/aitextd-models}) منتشر شده‌اند. برای اجرای رابط کاربری وب نیز محیط نودجی‌اس\LTRfootnote{Node.js} و مدیر بستهٔ پی‌ان‌پی‌ام\LTRfootnote{pnpm} لازم است.
+
+\section{زنجیرهٔ بازتولید با دفترچه‌های هفت‌گانه}\label{appx:notebooks}
+تمامی مراحل آماده‌سازی داده، تفکیک، آموزش و ارزیابی در هفت دفترچهٔ کد\LTRfootnote{Jupyter Notebooks} شماره‌گذاری‌شده در پوشهٔ \code{notebooks/} سازمان‌دهی شده‌اند (شکل~\ref{fig:notebooks}):
+
+\begin{enumerate}[rightmargin=1.2em]
+  \item \code{01\_data\_preparation.ipynb}: ساخت پیکرهٔ سه‌کلاسهٔ نسخهٔ دوم و تولید تفکیک نهایی ۷۰/۱۰/۲۰ با الگوریتم گروه‌محور به‌همراه باتری بررسی‌های یکپارچگی (ذخیرهٔ پروندهٔ \code{train\_val\_test\_split.json}).
+  \item \code{02\_classical\_models.ipynb}: ارزیابی پنج مدل کلاسیک با باتری کامل معیارها، بازهٔ اطمینان بوت‌استرپ، آزمون‌های دلونگ و مک‌نمار و ارزیابی حملهٔ بازنویسی.
+  \item \code{03\_deep\_learning\_models.ipynb}: ارزیابی سه شبکهٔ عمیق واژگانی (بازگشتی پایه، کانولوشنی متن و بازگشتی توجهی).
+  \item \code{04\_llm\_models.ipynb}: ارزیابی مسیر استنتاج استاندارد چهار مدل مبتنی بر ترنسفورمر (جی‌پی‌تی-۲، پارس‌برت، سیستم-یک و لایا) به همراه نمایش پاسخ‌های ساختاریافته.
+  \item \code{05\_reinforcement\_learning.ipynb}: ارزیابی سیاست تصمیم تقویت پاداش با معیارهای سلب تعهد و تحلیل ریسک-پوشش، و مقایسهٔ الگوریتم کالیبره‌سازی تقویتی با مدل نظارت‌شده.
+  \item \code{06\_neural\_networks.ipynb}: ارزیابی سه شبکهٔ تکمیلی شامل پرسپترون چندلایه، شبکهٔ سطح کاراکتر و ترنسفورمر کوچک.
+  \item \code{07\_robustness\_stress\_tests.ipynb}: ارزیابی تنش شش‌سناریویی شامل برون‌دامنه، به‌تفکیک تولیدکننده، طول سند، آشفتگی‌های املایی فارسی، متون بازنویسی‌شده و سطح رسمیت.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\begin{tikzltr}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[data, w=15.2cm] (nb1) at (0, 0)
+    {\fa{\textbf{دفترچهٔ ۰۱: آماده‌سازی داده و تفکیک مرجع ۷۰/۱۰/۲۰ (\code{01\_data\_preparation.ipynb})}}\\[2pt]
+     \fa{\scriptsize خروجی‌ها: \code{dataset\_v2.parquet}، \code{train\_val\_test\_split.json} و حافظهٔ نهان توکن‌های شکر}};
+  \node[proc, w=2.1cm] (nb2) at (-6.5, -1.9)
+    {\fa{\textbf{دفترچهٔ ۰۲}}\\[2pt]
+     \fa{\scriptsize کلاسیک\\(پنج مدل)}};
+  \node[proc, w=2.1cm] (nb3) at (-3.9, -1.9)
+    {\fa{\textbf{دفترچهٔ ۰۳}}\\[2pt]
+     \fa{\scriptsize عمیق واژگانی\\(سه مدل)}};
+  \node[proc, w=2.1cm] (nb4) at (-1.3, -1.9)
+    {\fa{\textbf{دفترچهٔ ۰۴}}\\[2pt]
+     \fa{\scriptsize ترنسفورمرها\\و سیستم-یک}};
+  \node[proc, w=2.1cm] (nb5) at (1.3, -1.9)
+    {\fa{\textbf{دفترچهٔ ۰۵}}\\[2pt]
+     \fa{\scriptsize یادگیری\\تقویتی}};
+  \node[proc, w=2.1cm] (nb6) at (3.9, -1.9)
+    {\fa{\textbf{دفترچهٔ ۰۶}}\\[2pt]
+     \fa{\scriptsize شبکه‌های\\تکمیلی}};
+  \node[proc, w=2.1cm] (nb7) at (6.5, -1.9)
+    {\fa{\textbf{دفترچهٔ ۰۷}}\\[2pt]
+     \fa{\scriptsize آزمون‌های\\تنش}};
+  \node[art, w=15.2cm] (reg) at (0, -3.7)
+    {\fa{\textbf{دفتر ثبت مدل‌ها (\code{models.json}) + پرونده‌های وزن خوداتکا (\code{models/}) + توکن‌سازهای محلی}}\\[2pt]
+     \fa{\scriptsize شانزده مدل مستقر + مدل ترکیبی وزن‌دار --- بارگذاری یک‌باره در زمان راه‌اندازی سرور}};
+  \foreach \x in {nb2,nb3,nb4,nb5,nb6,nb7} {
+    \draw[arr] (nb1.south -| \x.north) -- (\x.north);
+    \draw[arr] (\x.south) -- (\x.south |- reg.north);
+  }
+\end{tikzpicture}}%
+\end{tikzltr}
+\caption{نمودار وابستگی و جریان بازتولید در دفترچه‌های هفت‌گانه: از آماده‌سازی داده و تفکیک مرجع در دفترچهٔ ۰۱ تا ارزیابی و آزمون‌های تنش در دفترچه‌های ۰۲ تا ۰۷.}
+\label{fig:notebooks}
+\end{figure}
+
+تمامی دفترچه‌ها با رویکرد بارگذاری‌محور\LTRfootnote{Load-First} نوشته شده‌اند؛ یعنی در صورت وجود فایل وزن‌ها روی دیسک، همان پرونده را بارگذاری و ارزیابی می‌کنند و خروجی‌ها (جدول‌ها و نمودارها) در خود دفترچه ماندگار می‌شوند. رویهٔ کامل آموزش نیز در بخش استاندارد آموزش هر دفترچه به‌صورت کامل کدنویسی شده و با پرچم کنترلی \code{RUN\_TRAINING} در سلول نخست محافظت شده است: مقدار پیش‌فرض \code{False} است و اجرای دفترچه فقط ارزیابی را انجام می‌دهد؛ با تغییر به \code{True}، رویهٔ کامل آموزش، ذخیرهٔ فایل وزن‌ها و به‌روزرسانی \code{models.json} از نو اجرا می‌شود.
+
+\section{راه‌اندازی سرور تشخیص، رابط وب و آزمون‌ها}\label{appx:server}
+برای دریافت خودکار وزن‌های مدل‌ها از مخزن هاگینگ‌فیس و راه‌اندازی سرویس سمت سرور روی درگاه $8000$، دستورات زیر اجرا می‌شوند:
+\begin{LTRverb}
+\begin{verbatim}
+# Fetch missing checkpoints from Hugging Face and start server:
+.venv/bin/python server.py --download-online
+
+# Standard production startup on 0.0.0.0:8000:
+.venv/bin/python server.py
+\end{verbatim}
+\end{LTRverb}
+برای راه‌اندازی رابط کاربری وب روی درگاه $3000$ و اجرای آزمون‌های خودکار:
+\begin{LTRverb}
+\begin{verbatim}
+# Start Next.js web interface on http://localhost:3000:
+cd web-app && pnpm install && pnpm dev
+
+# Run fast unit tests and full golden regression tests:
+.venv/bin/python -m pytest tests/ -m "not slow"
+.venv/bin/python -m pytest tests/ -m slow
+\end{verbatim}
+\end{LTRverb}
+افزودن یک مدل جدید به سامانه که از یکی از محیط‌های اجرای موجود پیروی می‌کند، تنها نیازمند قرار دادن فایل وزن‌های مدل در پوشهٔ \code{models/} و ثبت مشخصات آن در پروندهٔ \code{models.json} است و نیازی به تغییر در کدهای سرور یا رابط کاربری ندارد.
+
+\section{اجرای آموزش و ارزیابی کامل روی گوگل کلب}\label{appx:colab}
+برای اجرای آموزش‌های مبتنی بر پردازندهٔ گرافیکی بدون فشار بر سخت‌افزار محلی، بستهٔ مکمل \en{AITextDetection-colab} طراحی شده است. پس از قرار دادن پرونده‌های داده در فضای گوگل درایو\LTRfootnote{Google Drive}، چهار دفترچه به ترتیب زیر اجرا می‌شوند:
+\begin{enumerate}[rightmargin=1.2em]
+  \item \code{01\_setup\_and\_data.ipynb}: نصب بسته‌ها، اتصال به درایو و بررسی سلامت تفکیک داده.
+  \item \code{02\_classical\_models.ipynb}: آموزش و ارزیابی کامل مدل‌های کلاسیک و خطوط پایه روی تمامی سناریوهای تعمیم و حالت سه‌کلاسه.
+  \item \code{03\_transformers\_unsloth.ipynb}: بازآموزی ترنسفورمرها روی پردازندهٔ گرافیکی \en{T4} با بهره‌گیری از شتاب‌دهندهٔ آنسلاث\LTRfootnote{Unsloth}.
+  \item \code{04\_laya\_finetune.ipynb}: تنظیم دقیق مدل لایا با حلقهٔ کالیبره‌سازی تقویتی و کالیبراسیون دما.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% مراجع (چپ‌چین مطابق قالب استاندارد IEEE با حفظ شماره‌گذاری فارسی)
+% -----------------------------------------------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{مراجع}
+\setLTRbibitems
+\begin{thebibliography}{99}
+
+\bibitem{vaswani2017attention}\resetlatinfont
+A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, and I. Polosukhin, ``Attention Is All You Need,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 30, pp. 5998--6008, 2017. [Online]. Available: \url{https://arxiv.org/abs/1706.03762}
+
+\bibitem{devlin2019bert}\resetlatinfont
+J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, ``BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,'' in \textit{Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, pp. 4171--4186, 2019.
+
+\bibitem{farahani2021parsbert}\resetlatinfont
+M. Farahani, M. Gharachorloo, M. Farahani, and M. Manthouri, ``ParsBERT: Transformer-based Model for Persian Language Understanding,'' \textit{Neural Processing Letters}, vol. 53, no. 6, pp. 3831--3847, 2021.
+
+\bibitem{radford2019gpt2}\resetlatinfont
+A. Radford, J. Wu, R. Child, D. Luan, D. Amodei, and I. Sutskever, ``Language Models are Unsupervised Multitask Learners,'' OpenAI Technical Report, 2019.
+
+\bibitem{hochreiter1997lstm}\resetlatinfont
+S. Hochreiter and J. Schmidhuber, ``Long Short-Term Memory,'' \textit{Neural Computation}, vol. 9, no. 8, pp. 1735--1780, Nov. 1997.
+
+\bibitem{hoosman-gpt2fa}\resetlatinfont
+HooshvareLab, ``gpt2-fa: A GPT-2 Language Model Pretrained on Persian Text,'' Hugging Face Model Hub, 2021. [Online]. Available: \url{https://huggingface.co/HooshvareLab/gpt2-fa}
+
+\bibitem{torabifarsani2026dataset}\resetlatinfont
+E. Torabi Farsani, ``Persian AI-Generated Text Dataset,'' Hugging Face Datasets, 2026. [Online]. Available: \url{https://huggingface.co/datasets/ehsantorabi/persian-ai-generated-text}
+
+\bibitem{jev-typesafe}\resetlatinfont
+TypeSafe, ``Jev: A Practical Guide to System One Models and Typed AI,'' Hugging Face Blog, 2026. [Online]. Available: \url{https://huggingface.co/blog/paidaxccc/jev-system-one-model-a-practical-guide-to-typed-ai}
+
+\bibitem{laya2026}\resetlatinfont
+Convai Innovations, ``Laya: Multilingual, Non-Autoregressive System One Decision Model,'' GitHub Repository and Hugging Face Model Hub, 2026. [Online]. Available: \url{https://github.com/NandhaKishorM/laya}
+
+\bibitem{valen2026}\resetlatinfont
+Liuziyu77, ``Valen: An Open-Source Multimodal Decision Model Inspired by Jev,'' GitHub Repository, 2026. [Online]. Available: \url{https://github.com/Liuziyu77/Valen}
+
+\bibitem{salton1988tfidf}\resetlatinfont
+G. Salton and C. Buckley, ``Term-Weighting Approaches in Automatic Text Retrieval,'' \textit{Information Processing \& Management}, vol. 24, no. 5, pp. 513--523, 1988.
+
+\end{thebibliography}
+
+\end{document}
