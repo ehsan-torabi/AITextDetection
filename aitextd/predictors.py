@@ -227,6 +227,52 @@ def predict_laya(bundle, text: str, cleaned_text: str, style_features: dict) -> 
     }
 
 
+from shekar import Normalizer
+
+_qwen_normalizer = None
+
+
+def _get_qwen_normalizer():
+    global _qwen_normalizer
+    if _qwen_normalizer is None:
+        _qwen_normalizer = Normalizer()
+    return _qwen_normalizer
+
+
+def predict_qwen(bundle, text: str, cleaned_text: str, style_features: dict) -> float:
+    """Fine-tuned Qwen3.5-0.8B classifier: normalizes with Shekar (matching
+    training), runs a single forward pass with masked mean pooling, and returns
+    P(AI) from the 2-class softmax."""
+    model = bundle["model"]
+    tokenizer = bundle["tokenizer"]
+    config = bundle["config"]
+    max_len = config.get("max_len", config.get("seq_len", 512))
+
+    normalizer = _get_qwen_normalizer()
+    normalized = list(normalizer([text]))[0]
+    if not normalized.strip():
+        return 0.0
+
+    enc = tokenizer(
+        normalized,
+        return_tensors="pt",
+        truncation=True,
+        max_length=max_len,
+        padding=False,
+    )
+    if enc["input_ids"].shape[1] == 0:
+        return 0.0
+
+    device = next(model.parameters()).device
+    input_ids = enc["input_ids"].to(device)
+    attention_mask = enc["attention_mask"].to(device)
+
+    with torch.inference_mode():
+        logits = model(input_ids, attention_mask)
+        probs = torch.softmax(logits.float(), dim=-1)
+        return float(probs[0, 1])
+
+
 PREDICTORS = {
     "sklearn-tfidf": predict_sklearn,
     "pytorch-lstm": predict_lstm,
@@ -239,4 +285,5 @@ PREDICTORS = {
     "pytorch-mlp": predict_mlp,
     "pytorch-charcnn": predict_charcnn,
     "pytorch-tinytransformer": predict_tinytransformer,
+    "pytorch-qwen": predict_qwen,
 }

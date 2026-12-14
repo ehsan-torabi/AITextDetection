@@ -28,8 +28,8 @@ GPT2_LM_MDL = MODELS_DIR / "gpt2-fa.mdl"
 GPT2_TOKENIZER_MDL = MODELS_DIR / "gpt2-fa-tokenizer.mdl"
 GPT2_TOKENIZER_DIR = MODELS_DIR / "gpt2_tokenizer"
 PARSBERT_TOKENIZER_DIR = MODELS_DIR / "parsbert_tokenizer"
-
-
+QWEN_TOKENIZER_DIR = MODELS_DIR / "Qwen/persian-ai-detector-qwen"
+QWEN_BASE_DIR = MODELS_DIR / "Qwen/qwen3.5_0.8b_base"
 def model_path(filename: str) -> Path:
     """Resolve a bare artifact filename from models.json against models/."""
     return MODELS_DIR / filename

@@ -20,6 +20,7 @@ dependencies = [
     "laya>=0.3.27",
     "matplotlib>=3.11.2",
     "seaborn>=0.13.2",
+    "pyarrow>=26.0.1",
 ]
 
 [dependency-groups]

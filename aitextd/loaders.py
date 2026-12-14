@@ -7,6 +7,7 @@ level so each runtime pays for them once.
 """
 
 import json
+from pathlib import Path
 import pickle
 
 import joblib
@@ -20,6 +21,7 @@ from aitextd.architectures import (
     GPT2Classifier,
     MLPClassifier,
     ParsBERTClassifier,
+    QwenClassifier,
     SystemOneDecisionModel,
     TextCNNClassifier,
     TinyTransformerClassifier,
@@ -28,7 +30,7 @@ from aitextd.features import STYLE_FEATURE_NAMES
 
 _gpt2_tokenizer = None  # shared across every pytorch-gpt2 model
 _parsbert_tokenizer = None
-
+_qwen_tokenizer = None
 
 def get_gpt2_tokenizer():
     global _gpt2_tokenizer
@@ -58,6 +60,27 @@ def get_parsbert_tokenizer():
         else:
             _parsbert_tokenizer = AutoTokenizer.from_pretrained("HooshvareLab/bert-fa-base-uncased")
     return _parsbert_tokenizer
+
+
+
+def get_qwen_tokenizer(tokenizer_dir=None):
+    global _qwen_tokenizer
+    if _qwen_tokenizer is None:
+        qwen_tok_dir = getattr(paths, "QWEN_TOKENIZER_DIR", None)
+        if qwen_tok_dir is not None and Path(qwen_tok_dir).is_dir():
+            _qwen_tokenizer = AutoTokenizer.from_pretrained(
+                str(qwen_tok_dir), local_files_only=True
+            )
+        elif tokenizer_dir is not None and Path(tokenizer_dir).is_dir():
+            _qwen_tokenizer = AutoTokenizer.from_pretrained(
+                str(tokenizer_dir), local_files_only=True
+            )
+        else:
+            _qwen_tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B-Base")
+
+        if _qwen_tokenizer.pad_token_id is None:
+            _qwen_tokenizer.pad_token = _qwen_tokenizer.eos_token
+    return _qwen_tokenizer
 
 
 def load_sklearn_model(md: dict, vectorizer) -> dict:
@@ -169,6 +192,89 @@ def load_parsbert_model(md: dict) -> dict:
     model.eval()
     get_parsbert_tokenizer()
     return {"model": model, "config": config}
+
+
+def load_qwen_model(md: dict) -> dict:
+    """Fine-tuned Qwen3.5-0.8B + LoRA + linear classification head.
+
+    md["filename"] points to the exported model directory (e.g.
+    "Qwen/persian-ai-detector-qwen" under models/, or an absolute path).
+    Supports either a pre-merged `merged_backbone/` directory or
+    `lora_adapter/` + base model (`md["base_model"]` or `paths.QWEN_BASE_DIR`).
+    """
+
+
+    raw_path = Path(md["filename"])
+    model_dir = raw_path if raw_path.is_absolute() else Path(paths.model_path(md["filename"]))
+
+    merged_dir = model_dir / "merged_backbone"
+    if merged_dir.is_dir():
+        backbone = AutoModel.from_pretrained(
+            str(merged_dir),
+            dtype=torch.float32,
+            local_files_only=True,
+        )
+    else:
+        from peft import PeftModel
+        raw_base = (
+        md.get("base_model")
+        or getattr(paths, "QWEN_BASE_DIR", None)
+        or "Qwen/Qwen3.5-0.8B-Base"
+        )
+        base_path = Path(str(raw_base))
+        if not base_path.is_absolute() and Path(paths.model_path(str(raw_base))).is_dir():
+            base_model_ref = str(paths.model_path(str(raw_base)))
+            base_is_local = True
+        else:
+            base_model_ref = str(raw_base)
+            base_is_local = base_path.is_dir()
+
+       
+        base_backbone = AutoModel.from_pretrained(
+            str(base_model_ref),
+            dtype=torch.float32,
+            local_files_only=base_is_local,
+        )
+        backbone = PeftModel.from_pretrained(
+            base_backbone,
+            str(model_dir / "lora_adapter"),
+        )
+        backbone = backbone.merge_and_unload()
+
+    hidden_size = getattr(
+        getattr(backbone.config, "text_config", None),
+        "hidden_size",
+        getattr(backbone.config, "hidden_size", None),
+    )
+    if hidden_size is None:
+        raise ValueError(f"Could not determine hidden_size from Qwen config in {model_dir}")
+
+    model = QwenClassifier(backbone, hidden_size=hidden_size)
+    cls_state = torch.load(
+        model_dir / "classifier.pt",
+        map_location="cpu",
+        weights_only=True,
+    )
+    model.classifier.load_state_dict(cls_state)
+    model.eval()
+
+    tokenizer = get_qwen_tokenizer(tokenizer_dir=model_dir)
+
+    config = {
+        "max_len": md.get("max_len", 512),
+        "threshold": md.get("threshold", 0.570),
+        "hidden_size": hidden_size,
+    }
+    det_cfg_path = model_dir / "detector_config.json"
+    if det_cfg_path.is_file():
+        with open(det_cfg_path, encoding="utf-8") as f:
+            saved_cfg = json.load(f)
+        config["max_len"] = saved_cfg.get("max_len", config["max_len"])
+        config["threshold"] = saved_cfg.get("best_threshold", config["threshold"])
+
+    return {"model": model, "tokenizer": tokenizer, "config": config}
+
+
 
 
 def load_system_one_model(md: dict) -> dict:
@@ -310,4 +416,5 @@ LOADERS = {
     "pytorch-mlp": load_mlp_model,
     "pytorch-charcnn": load_charcnn_model,
     "pytorch-tinytransformer": load_tinytransformer_model,
+    "pytorch-qwen": load_qwen_model,
 }

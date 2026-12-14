@@ -569,5 +569,44 @@
       "randomSeed": 42,
       "dataset": "persian_ai_generated_final.csv + blogs.csv"
     }
+  },
+  {
+    "id": "qwen3.5-0.8b",
+    "name": "Qwen3.5-0.8B (LoRA)",
+    "nameFa": "کوئن ۳.۵ (۰.۸ میلیارد، LoRA)",
+    "description": "Qwen/Qwen3.5-0.8B-Base fine-tuned with LoRA adapters on text layers, masked mean pooling over non-padding tokens, and a linear classification head. Trained on Shekar-normalized Persian text (max 512 tokens) with cosine LR decay, label smoothing, and validation-loss early stopping.",
+    "descriptionFa": "مدل Qwen/Qwen3.5-0.8B-Base فاین‌تیون‌شده با آداپتورهای LoRA روی لایه‌های متنی، میانگین‌گیری ماسک‌شده روی توکن‌های واقعی و سر خطی دسته‌بندی. آموزش‌دیده روی متن فارسی نرمال‌شده با Shekar (حداکثر ۵۱۲ توکن) همراه با افت کسینوسی نرخ یادگیری، هموارسازی برچسب و توقف زودهنگام بر پایه اعتبارسنجی.",
+    "algorithm": "Qwen3.5-0.8B-Base + LoRA (masked mean pooling + linear head)",
+    "type": "dl",
+    "version": "1.0",
+    "filename": "Qwen/persian-ai-detector-qwen",
+    "base_model": "Qwen/qwen3.5_0.8b_base",
+    "runtime": "pytorch-qwen",
+    "max_len": 512,
+    "threshold": 0.57,
+    "ensembleWeight": 1.0,
+    "metrics": {
+      "accuracy": 0.9484,
+      "precision": 0.9982,
+      "recall": 0.8656,
+      "f1Score": 0.9272,
+      "macroF1": 0.9436,
+      "rocAuc": 0.9623
+    },
+    "confusionMatrix": {
+      "trueNegative": 2077,
+      "falsePositive": 2,
+      "falseNegative": 171,
+      "truePositive": 1101
+    },
+    "training": {
+      "totalSamples": 33510,
+      "trainSamples": 26808,
+      "testSamples": 3351,
+      "maxLen": 512,
+      "testSplitRatio": 0.1,
+      "randomSeed": 42,
+      "dataset": "dataset_v2.parquet"
+    }
   }
 ]
