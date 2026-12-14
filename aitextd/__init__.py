@@ -11,7 +11,6 @@ Layout:
 - aitextd.predictors     per-runtime prediction
 - aitextd.metrics        shared evaluation (notebooks + models.json)
 - aitextd.plots          presentation-ready matplotlib charts
-- aitextd.splits         canonical split + leak-free evaluation sets
 - aitextd.registry       models.json numeric-block refresh
 - aitextd.training       shared torch training helpers (torch notebooks only)
 - aitextd.perplexity     raw-LM perplexity signal (training-free detail)
@@ -37,12 +36,7 @@ __all__ = [
     "predictors",
     "registry",
     "schemas",
-    "splits",
     "store",
     "system_one",
     "text",
 ]
-
-
-# plots metrics, paths, plots, registry, splits features text loaders, metrics, paths, plots, registry, splits training 
-# loaders, metrics, paths, plots, predictors, splits system_one  loaders, metrics, paths, plots, registry, splits

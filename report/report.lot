@@ -1,20 +1,12 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2-1}{\ignorespaces دامنه‌های انسانی: منبع، مجوز و شمار ردیف‌های حاضر در قاب داده (شناسهٔ کامل منابع و درهم‌ساز فایل‌ها در \texttt {\lr {data/human/provenance.json}})}}{8}{table.caption.10}%
-\contentsline {table}{\numberline {2-2}{\ignorespaces ترکیب قاب دادهٔ نسخهٔ دوم (پس از حذف تکراری‌ها)}}{8}{table.caption.11}%
-\contentsline {table}{\numberline {2-3}{\ignorespaces ترکیب طول، فرمالیته و اصلِ زبان در قاب دادهٔ نسخهٔ دوم}}{9}{table.caption.12}%
-\contentsline {table}{\numberline {2-4}{\ignorespaces شرط‌های ارزیابی و اندازهٔ بخش‌های هر شرط (ردیف)}}{11}{table.caption.14}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4-1}{\ignorespaces عملکرد پنج مدل یادگیری ماشین کلاسیک روی مجموعهٔ ارزیابی بدون نشتی ($4{,}056$ سند).}}{19}{table.caption.17}%
-\contentsline {table}{\numberline {4-2}{\ignorespaces مقایسهٔ عملکرد سه شبکهٔ عمیق واژگانی روی مجموعهٔ ارزیابی بدون نشتی ($4{,}056$ سند).}}{22}{table.caption.21}%
-\contentsline {table}{\numberline {4-3}{\ignorespaces عملکرد سه شبکهٔ عصبی تکمیلی آموزش‌دیده از صفر روی مجموعهٔ ارزیابی بدون نشتی ($4{,}056$ سند).}}{23}{table.caption.22}%
-\contentsline {table}{\numberline {4-4}{\ignorespaces مشخصات شانزده مدل مستقر در سامانه، وزن رأی در مدل ترکیبی و عملکرد روی مجموعهٔ ارزیابی بدون نشتی ($4{,}056$ سند؛ مدل‌های ترنسفورمر و تصمیم روی زیرنمونهٔ ۳۰۰تایی).}}{30}{table.caption.27}%
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {5-1}{\ignorespaces نتایج ارزیابی درون‌دامنه‌ای روی تفکیک گروه‌محور ($n=6{,}645$). سه ستون پایانی بیانگر خروجی سیاست تصمیم‌گیری دومرحله‌ای هستند.}}{36}{table.caption.31}%
-\contentsline {table}{\numberline {5-2}{\ignorespaces نتایج تعمیم‌پذیری در سناریوهای برون‌تولیدکننده، برون‌دامنه، برون‌سبک و آموزش با نمونهٔ کم.}}{38}{table.caption.32}%
-\contentsline {table}{\numberline {5-3}{\ignorespaces نتایج طبقه‌بندی سه‌کلاسه روی آزمون گروه‌محور ($n=6{,}645$، میانگین سه بذر تصادفی؛ معیار \en {ROC-AUC OvR} یک‌درمقابل‌همه\LTRfootnote {One-vs-Rest} است). ستون آخر، امتیاز $F_1$ ماکرو پس از ادغام دو کلاس ماشینی در قالب مسئلهٔ دودویی است.}}{42}{table.caption.37}%
-\contentsline {table}{\numberline {5-4}{\ignorespaces تحلیل خطاهای مدل پایه (\code {tfidf\_svm}) در آزمون درون‌دامنه‌ای گروه‌محور.}}{43}{table.caption.38}%
+\contentsline {table}{\numberline {4-1}{\ignorespaces عملکرد پنج مدل یادگیری ماشین کلاسیک روی بخش آزمون نسخهٔ نخست ($4{,}219$ سند).}}{14}{table.caption.11}%
+\contentsline {table}{\numberline {4-2}{\ignorespaces مقایسهٔ عملکرد سه شبکهٔ عمیق واژگانی روی بخش آزمون نسخهٔ نخست ($4{,}219$ سند).}}{17}{table.caption.15}%
+\contentsline {table}{\numberline {4-3}{\ignorespaces عملکرد سه شبکهٔ عصبی تکمیلی آموزش‌دیده از صفر روی بخش آزمون نسخهٔ نخست ($4{,}219$ سند).}}{18}{table.caption.16}%
+\contentsline {table}{\numberline {4-4}{\ignorespaces مشخصات شانزده مدل مستقر در سامانه، وزن رأی در مدل ترکیبی و عملکرد روی بخش آزمون نسخهٔ نخست ($4{,}219$ سند؛ مدل‌های ترنسفورمر و تصمیم روی زیرنمونهٔ ۳۰۰تایی).}}{25}{table.caption.21}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {آ-1}{\ignorespaces پرچم کنترلی آموزش (\code {RUN\_TRAINING}) و خروجی‌های هر دفترچه.}}{50}{table.caption.40}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {آ-1}{\ignorespaces پرچم کنترلی آموزش (\code {RUN\_TRAINING}) و خروجی‌های هر دفترچه.}}{38}{table.caption.27}%

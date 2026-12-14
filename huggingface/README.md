@@ -71,10 +71,9 @@ is computed live by the serving stack from these checkpoints; it is not a file.
 
 ## Evaluation protocol
 
-Metrics above are test-set results from the project's leak-free v2 protocol
-(group-aware splits, paraphrase-attack and domain-shift conditions). Frozen evidence,
-per-model confusion matrices and full tables live in the GitHub repo under `reports/`
-and `models.json`.
+Metrics above are test-set results on the v1 held-out test split
+(`processedDataset.csv`, indices in `data/split_indices.joblib`). Per-model
+confusion matrices and full tables live in the GitHub repo under `models.json`.
 
 ## Base-model attribution
 
