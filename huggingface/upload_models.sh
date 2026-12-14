@@ -38,11 +38,9 @@ run huggingface/README.md README.md
 # --- classical + deep learning checkpoints (registry filenames, flat) ----------
 run models/lstmModel.pt lstmModel.pt
 run models/textcnnModel.pt textcnnModel.pt
-run models/textcnnRlcdModel.pt textcnnRlcdModel.pt
 run models/attnBilstmModel.pt attnBilstmModel.pt
 run models/mlpModel.pt mlpModel.pt
 run models/charcnnModel.pt charcnnModel.pt
-run models/tinyTransformerModel.pt tinyTransformerModel.pt
 run models/gpt2ClassifierModel.pt gpt2ClassifierModel.pt
 run models/parsbertClassifierModel.pt parsbertClassifierModel.pt
 run models/systemOneModel.pt systemOneModel.pt

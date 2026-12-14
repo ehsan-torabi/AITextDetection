@@ -98,7 +98,6 @@ def test_required_paths_snapshot():
         "parsbert_tokenizer/tokenizer_config.json",
         "lstmModel.pt",
         "textcnnModel.pt",
-        "textcnnRlcdModel.pt",
         "attnBilstmModel.pt",
         "gpt2ClassifierModel.pt",
         "parsbertClassifierModel.pt",
@@ -115,7 +114,6 @@ def test_required_paths_snapshot():
         "laya_persian/tokenizer/tokenizer_config.json",
         "mlpModel.pt",
         "charcnnModel.pt",
-        "tinyTransformerModel.pt",
     )
 
 

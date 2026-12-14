@@ -34,7 +34,7 @@ hf download ehsantorabi/aitextd-models --local-dir models/
 
 ## What is inside
 
-Sixteen registered models cover four families — classical ML on TF-IDF (+ stylometric
+Fourteen registered models cover four families — classical ML on TF-IDF (+ stylometric
 features), deep networks trained from scratch, fine-tuned LLMs, and a System One
 decision model — plus the shared serving artifacts (`tfidf_vectorizer.joblib`, the
 GPT-2 and ParsBERT tokenizers, the raw Persian GPT-2 LM used for the training-free
@@ -43,22 +43,20 @@ is computed live by the serving stack from these checkpoints; it is not a file.
 
 | Model | id | Artifact | Architecture | Family | Ensemble weight | Test accuracy | Test F1 |
 |---|---|---|---|---|---|---|---|
-| BiLSTM | `bilstm` | `lstmModel.pt` | BiLSTM | Deep learning | 0.7 | 0.9832 | 0.9831 |
-| TextCNN | `textcnn` | `textcnnModel.pt` | TextCNN | Deep learning | 0.5 | 0.9905 | 0.9905 |
-| TextCNN (RLCD fine-tune) | `textcnn_rlcd` | `textcnnRlcdModel.pt` | TextCNN + RLCD fine-tune | Deep learning | 0.0 | 0.9900 | 0.9900 |
-| Attention BiLSTM | `attention_bilstm` | `attnBilstmModel.pt` | BiLSTM + additive attention pooling | Deep learning | 0.5 | 0.9881 | 0.9881 |
+| BiLSTM | `bilstm` | `lstmModel.pt` | BiLSTM | Deep learning | 0.7 | 0.9791 | 0.9791 |
+| TextCNN | `textcnn` | `textcnnModel.pt` | TextCNN | Deep learning | 0.5 | 0.9908 | 0.9907 |
+| Attention BiLSTM | `attention_bilstm` | `attnBilstmModel.pt` | BiLSTM + additive attention pooling | Deep learning | 0.5 | 0.9834 | 0.9835 |
 | GPT-2 Transformer (fine-tuned) | `gpt2_transformer` | `gpt2ClassifierModel.pt` | GPT2ForSequenceClassification (full fine-tune) | Deep learning | 3.0 | 0.9969 | 0.9969 |
 | ParsBERT (Bidirectional Encoder) | `parsbert` | `parsbertClassifierModel.pt` | BertModel + linear head on [CLS] | Deep learning | 3.0 | 0.9983 | 0.9983 |
 | System One (Decision Head) | `system_one` | `systemOneModel.pt` | ParsBERT (fine-tuned encoder) + typed decision heads (choice/score/noul) | Deep learning | 0.6 | 0.9893 | 0.9893 |
-| SVM | `svm` | `svModel.joblib` | LinearSVC | Classical ML | 1.0 | 0.9967 | 0.9967 |
-| Logistic Regression | `logreg` | `logregModel.joblib` | LogisticRegression | Classical ML | 1.0 | 0.9964 | 0.9964 |
-| Naive Bayes | `naive_bayes` | `nbModel.joblib` | MultinomialNB | Classical ML | 1.0 | 0.9810 | 0.9809 |
-| Random Forest | `random_forest` | `rfModel.joblib` | RandomForestClassifier | Classical ML | 1.0 | 0.9886 | 0.9886 |
-| Gradient Boosting | `gradient_boosting` | `gbModel.joblib` | GradientBoostingClassifier | Classical ML | 1.0 | 0.9912 | 0.9912 |
+| SVM | `svm` | `svModel.joblib` | LinearSVC | Classical ML | 1.0 | 0.9972 | 0.9971 |
+| Logistic Regression | `logreg` | `logregModel.joblib` | LogisticRegression | Classical ML | 1.0 | 0.9962 | 0.9962 |
+| Naive Bayes | `naive_bayes` | `nbModel.joblib` | MultinomialNB | Classical ML | 1.0 | 0.9853 | 0.9852 |
+| Random Forest | `random_forest` | `rfModel.joblib` | RandomForestClassifier | Classical ML | 1.0 | 0.9905 | 0.9905 |
+| Gradient Boosting | `gradient_boosting` | `gbModel.joblib` | GradientBoostingClassifier | Classical ML | 1.0 | 0.9896 | 0.9895 |
 | Laya (System One, fine-tuned) | `laya` | `laya_persian` (directory) | Laya multilingual (mmBERT-base) + typed decision heads (RLCD fine-tune) | Deep learning | 2.0 | 0.9993 | 0.9993 |
-| MLP | `mlp` | `mlpModel.pt` | MLP (2 hidden layers) | Deep learning | 0.5 | 0.9964 | 0.9965 |
-| CharCNN | `charcnn` | `charcnnModel.pt` | CharCNN (character-level TextCNN) | Deep learning | 0.5 | 0.9983 | 0.9983 |
-| Tiny Transformer (from scratch) | `tinytransformer` | `tinyTransformerModel.pt` | Transformer encoder (2 layers, from scratch) | Deep learning | 0.5 | 0.9891 | 0.9891 |
+| MLP | `mlp` | `mlpModel.pt` | MLP (2 hidden layers) | Deep learning | 0.5 | 0.9969 | 0.9969 |
+| CharCNN | `charcnn` | `charcnnModel.pt` | CharCNN (character-level TextCNN) | Deep learning | 0.5 | 0.9938 | 0.9938 |
 
 ## Artifacts not included
 
@@ -71,9 +69,11 @@ is computed live by the serving stack from these checkpoints; it is not a file.
 
 ## Evaluation protocol
 
-Metrics above are test-set results on the v1 held-out test split
-(`processedDataset.csv`, indices in `data/split_indices.joblib`). Per-model
-confusion matrices and full tables live in the GitHub repo under `models.json`.
+Metrics above are test-set results on the v1 70/20/10 split
+(`processedDataset.csv`, indices in `data/split_indices.joblib`): classical,
+deep and neural models were retrained on the train split and scored on the
+test split; the fine-tuned LLM checkpoints are scored on a 300-document
+subsample of the same test split. Per-model tables live in `models.json`.
 
 ## Base-model attribution
 

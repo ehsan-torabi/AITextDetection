@@ -1,7 +1,7 @@
 # AITextDetection — Persian AI-Generated Text Detection
 
 Detect whether Persian text is AI-generated or human-written. A FastAPI serving
-stack scores text with sixteen trained models plus a weighted ensemble, and a
+stack scores text with fourteen trained models plus a weighted ensemble, and a
 System One decision model answers typed questions (source, machine-likeness,
 need-for-review) with calibrated probabilities instead of a bare score.
 https://huggingface.co/ehsantorabi/aitextd-models
@@ -153,7 +153,7 @@ cd web-app && pnpm install && pnpm dev
 .venv/bin/python -m pytest tests -m slow         # full serving stack + golden parity
 ```
 
-The golden test pins exact `detection()` outputs for all sixteen models and the
+The golden test pins exact `detection()` outputs for all fourteen models and the
 ensemble: any change that alters a served prediction fails the suite. To
 re-baseline (e.g. after registering a new model), delete
 `tests/golden/detection_golden.json` and run the slow suite twice.

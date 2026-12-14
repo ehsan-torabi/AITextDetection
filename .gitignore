@@ -40,6 +40,7 @@ models/laya_multilingual/
 models/laya_persian/
 # Resume metadata written by huggingface_hub's local_dir downloads
 models/.cache/
+models/Qwen/qwen3.5_0.8b_base
 training/laya_data/
 # Disposable Drive-upload bundle for the Colab fine-tune notebook
 colab_laya_files.zip

@@ -91,11 +91,6 @@ def predict_charcnn(bundle, text: str, cleaned_text: str, style_features: dict) 
     return _char_encode_and_predict(bundle, text)
 
 
-def predict_tinytransformer(bundle, text: str, cleaned_text: str, style_features: dict) -> float:
-    # Same word-level encoding semantics as the other vocab-based runtimes.
-    return _vocab_encode_and_predict(bundle, cleaned_text)
-
-
 def predict_mlp(bundle, text: str, cleaned_text: str, style_features: dict) -> float:
     """MLP over the chi2-reduced TF-IDF + style vector: build the same joint
     layout the sklearn-tfidf runtimes consume, apply the checkpoint's own
@@ -284,6 +279,5 @@ PREDICTORS = {
     "pytorch-laya": predict_laya,
     "pytorch-mlp": predict_mlp,
     "pytorch-charcnn": predict_charcnn,
-    "pytorch-tinytransformer": predict_tinytransformer,
     "pytorch-qwen": predict_qwen,
 }

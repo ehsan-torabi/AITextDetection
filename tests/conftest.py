@@ -51,11 +51,9 @@ ALL_MODEL_IDS = [
     "system_one",
     "laya",
     "textcnn",
-    "textcnn_rlcd",
     "attention_bilstm",
     "mlp",
     "charcnn",
-    "tinytransformer",
     "ensemble",
 ]
 

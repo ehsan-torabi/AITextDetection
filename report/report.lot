@@ -5,8 +5,9 @@
 \contentsline {table}{\numberline {4-1}{\ignorespaces عملکرد پنج مدل یادگیری ماشین کلاسیک روی بخش آزمون نسخهٔ نخست ($4{,}219$ سند).}}{14}{table.caption.11}%
 \contentsline {table}{\numberline {4-2}{\ignorespaces مقایسهٔ عملکرد سه شبکهٔ عمیق واژگانی روی بخش آزمون نسخهٔ نخست ($4{,}219$ سند).}}{17}{table.caption.15}%
 \contentsline {table}{\numberline {4-3}{\ignorespaces عملکرد سه شبکهٔ عصبی تکمیلی آموزش‌دیده از صفر روی بخش آزمون نسخهٔ نخست ($4{,}219$ سند).}}{18}{table.caption.16}%
-\contentsline {table}{\numberline {4-4}{\ignorespaces مشخصات شانزده مدل مستقر در سامانه، وزن رأی در مدل ترکیبی و عملکرد روی بخش آزمون نسخهٔ نخست ($4{,}219$ سند؛ مدل‌های ترنسفورمر و تصمیم روی زیرنمونهٔ ۳۰۰تایی).}}{25}{table.caption.21}%
+\contentsline {table}{\numberline {4-4}{\ignorespaces ماتریس درهم‌ریختگی کوئن ۳.۵ در آزمون دفترچهٔ ۰۸ با آستانهٔ ۰٫۵۷}}{21}{table.caption.18}%
+\contentsline {table}{\numberline {4-5}{\ignorespaces مشخصات چهارده مدل مستقر در سامانه، وزن رأی در مدل ترکیبی و عملکرد روی بخش آزمون نسخهٔ نخست ($4{,}219$ سند؛ مدل‌های ترنسفورمر و تصمیم روی زیرنمونهٔ ۳۰۰تایی).}}{24}{table.caption.21}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {آ-1}{\ignorespaces پرچم کنترلی آموزش (\code {RUN\_TRAINING}) و خروجی‌های هر دفترچه.}}{38}{table.caption.27}%
+\contentsline {table}{\numberline {آ-1}{\ignorespaces پرچم کنترلی آموزش (\code {RUN\_TRAINING}) و خروجی‌های هر دفترچه.}}{37}{table.caption.27}%

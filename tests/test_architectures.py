@@ -14,7 +14,6 @@ from aitextd.architectures import (
     ParsBERTClassifier,
     SystemOneDecisionModel,
     TextCNNClassifier,
-    TinyTransformerClassifier,
 )
 
 
@@ -202,29 +201,3 @@ def test_mlp_state_dict_matches_checkpoint_layout():
     assert "net.6.weight" in keys and "net.6.bias" in keys
 
 
-def test_tinytransformer_forward_shape():
-    model = TinyTransformerClassifier(
-        vocab_size=50, embed_dim=16, n_layers=2, n_heads=4, ff_dim=32, max_len=10, pad_idx=0
-    )
-    model.eval()
-    x = torch.randint(0, 50, (3, 10))
-    with torch.no_grad():
-        out = model(x)
-    assert out.shape == (3,)
-
-
-def test_tinytransformer_pads_do_not_reach_the_pool():
-    """Rows with only real tokens vs rows with heavy padding must produce the
-    same pooled summary for the same prefix: padding never enters the pool."""
-    model = TinyTransformerClassifier(
-        vocab_size=50, embed_dim=16, n_layers=2, n_heads=4, ff_dim=32, max_len=10, pad_idx=0
-    )
-    model.eval()
-    full = torch.randint(1, 50, (1, 10))
-    padded = full.clone()
-    padded[0, 5:] = 0
-    with torch.no_grad():
-        out_full = model(full)
-        out_padded = model(padded)
-    assert out_full.shape == (1,) and out_padded.shape == (1,)
-    assert not torch.isnan(out_full).any() and not torch.isnan(out_padded).any()

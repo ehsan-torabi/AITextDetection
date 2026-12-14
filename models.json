@@ -12,22 +12,24 @@
     "runtime": "pytorch-lstm",
     "ensembleWeight": 0.7,
     "metrics": {
-      "accuracy": 0.9832,
-      "precision": 0.9894,
-      "recall": 0.9768,
-      "f1Score": 0.9831
+      "accuracy": 0.9791,
+      "precision": 0.9796,
+      "recall": 0.9787,
+      "f1Score": 0.9791,
+      "rocAuc": 0.9957
     },
     "confusionMatrix": {
-      "trueNegative": 2088,
-      "falsePositive": 22,
-      "falseNegative": 49,
-      "truePositive": 2060
+      "trueNegative": 2067,
+      "falsePositive": 43,
+      "falseNegative": 45,
+      "truePositive": 2064
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
-      "featureCount": 40002,
+      "featureCount": 30002,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
       "dataset": "persian_ai_generated_final.csv + blogs.csv"
@@ -46,61 +48,27 @@
     "runtime": "pytorch-textcnn",
     "ensembleWeight": 0.5,
     "metrics": {
-      "accuracy": 0.9905,
-      "precision": 0.9891,
-      "recall": 0.9919,
-      "f1Score": 0.9905,
-      "rocAuc": 0.9994
+      "accuracy": 0.9908,
+      "precision": 0.9952,
+      "recall": 0.9862,
+      "f1Score": 0.9907,
+      "rocAuc": 0.9996
     },
     "confusionMatrix": {
-      "trueNegative": 2087,
-      "falsePositive": 23,
-      "falseNegative": 17,
-      "truePositive": 2092
+      "trueNegative": 2100,
+      "falsePositive": 10,
+      "falseNegative": 29,
+      "truePositive": 2080
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
       "featureCount": 30002,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
       "dataset": "persian_ai_generated_final.csv + blogs.csv"
-    }
-  },
-  {
-    "id": "textcnn_rlcd",
-    "name": "TextCNN (RLCD fine-tune)",
-    "nameFa": "شبکه کانولوشنی متن (فاین‌تیون RLCD)",
-    "description": "The deployed TextCNN classifier fine-tuned with RLCD (reinforcement learning with contrastive decoding): Gaussian noise is drawn on the answer logits, a strictly proper scoring reward (spherical + ranked probability score) scores each noisy candidate against soft targets distilled from the supervised model (0.8 ground-truth / 0.2 teacher blend), and a REINFORCE term plus a soft cross-entropy anchor update the weights. An RL experiment selectable per request; ensembleWeight 0 keeps it out of the ensemble vote so the TextCNN family is not double-counted.",
-    "descriptionFa": "همان دسته‌بند TextCNN مستقر که با RLCD (یادگیری تقویتی با رمزگشایی متضاد) فاین‌تیون شده است: نویز گاوسی روی لاجیت پاسخ‌ها کشیده می‌شود، یک پاداش امتیازدهیِ کاملاً درست (کروی + امتیاز احتمال رتبه‌ای) هر نامزد نویزی را در برابر هدف‌های نرم تقطیرشده از مدل نظارت‌شده (ترکیب ۰٫۸ برچسب واقعی و ۰٫۲ دبیر) می‌سنجد و یک جملهٔ REINFORCE به‌همراه لنگرِ آنتروپی متقاطع نرم وزن‌ها را به‌روزرسانی می‌کند. یک آزمایش یادگیری تقویتی که به‌ازای هر درخواست قابل انتخاب است؛ وزن صفرِ رأی ترکیبی آن را از رأی‌گیری کنار گذاشته تا خانوادهٔ TextCNN دوبار شمرده نشود.",
-    "algorithm": "TextCNN + RLCD fine-tune",
-    "type": "dl",
-    "version": "1.0",
-    "filename": "textcnnRlcdModel.pt",
-    "runtime": "pytorch-textcnn",
-    "ensembleWeight": 0.0,
-    "metrics": {
-      "accuracy": 0.99,
-      "precision": 0.99,
-      "recall": 0.99,
-      "f1Score": 0.99,
-      "rocAuc": 0.9994
-    },
-    "confusionMatrix": {
-      "trueNegative": 2089,
-      "falsePositive": 21,
-      "falseNegative": 21,
-      "truePositive": 2088
-    },
-    "training": {
-      "totalSamples": 21092,
-      "trainSamples": 6000,
-      "testSamples": 4219,
-      "featureCount": 30002,
-      "testSplitRatio": 0.2,
-      "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv (RLCD fine-tune of textcnnModel.pt, 6000-doc stratified subsample)"
     }
   },
   {
@@ -116,21 +84,22 @@
     "runtime": "pytorch-bilstm-attn",
     "ensembleWeight": 0.5,
     "metrics": {
-      "accuracy": 0.9881,
-      "precision": 0.9905,
-      "recall": 0.9858,
-      "f1Score": 0.9881,
-      "rocAuc": 0.9983
+      "accuracy": 0.9834,
+      "precision": 0.9802,
+      "recall": 0.9867,
+      "f1Score": 0.9835,
+      "rocAuc": 0.9987
     },
     "confusionMatrix": {
-      "trueNegative": 2090,
-      "falsePositive": 20,
-      "falseNegative": 30,
-      "truePositive": 2079
+      "trueNegative": 2068,
+      "falsePositive": 42,
+      "falseNegative": 28,
+      "truePositive": 2081
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
       "featureCount": 30002,
       "testSplitRatio": 0.2,
@@ -258,25 +227,28 @@
     "vectorizer": "vectorizer.joblib",
     "styleFeatureCount": 0,
     "metrics": {
-      "accuracy": 0.9967,
-      "precision": 0.9981,
-      "recall": 0.9953,
-      "f1Score": 0.9967
+      "accuracy": 0.9972,
+      "precision": 0.9995,
+      "recall": 0.9948,
+      "f1Score": 0.9971,
+      "rocAuc": 0.9998
     },
     "confusionMatrix": {
-      "trueNegative": 2106,
-      "falsePositive": 4,
-      "falseNegative": 10,
-      "truePositive": 2099
+      "trueNegative": 2109,
+      "falsePositive": 1,
+      "falseNegative": 11,
+      "truePositive": 2098
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
-      "featureCount": 150000,
+      "featureCount": 150010,
       "testSplitRatio": 0.2,
+      "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -294,25 +266,28 @@
     "vectorizer": "vectorizer.joblib",
     "styleFeatureCount": 0,
     "metrics": {
-      "accuracy": 0.9964,
-      "precision": 0.9981,
-      "recall": 0.9948,
-      "f1Score": 0.9964
+      "accuracy": 0.9962,
+      "precision": 0.9986,
+      "recall": 0.9938,
+      "f1Score": 0.9962,
+      "rocAuc": 0.9998
     },
     "confusionMatrix": {
-      "trueNegative": 2106,
-      "falsePositive": 4,
-      "falseNegative": 11,
-      "truePositive": 2098
+      "trueNegative": 2107,
+      "falsePositive": 3,
+      "falseNegative": 13,
+      "truePositive": 2096
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
-      "featureCount": 150000,
+      "featureCount": 150010,
       "testSplitRatio": 0.2,
+      "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -330,25 +305,28 @@
     "vectorizer": "vectorizer.joblib",
     "styleFeatureCount": 10,
     "metrics": {
-      "accuracy": 0.981,
-      "precision": 0.9894,
-      "recall": 0.9725,
-      "f1Score": 0.9809
+      "accuracy": 0.9853,
+      "precision": 0.9895,
+      "recall": 0.981,
+      "f1Score": 0.9852,
+      "rocAuc": 0.9989
     },
     "confusionMatrix": {
       "trueNegative": 2088,
       "falsePositive": 22,
-      "falseNegative": 58,
-      "truePositive": 2051
+      "falseNegative": 40,
+      "truePositive": 2069
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
       "featureCount": 150010,
       "testSplitRatio": 0.2,
+      "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -366,25 +344,28 @@
     "vectorizer": "vectorizer.joblib",
     "styleFeatureCount": 10,
     "metrics": {
-      "accuracy": 0.9886,
-      "precision": 0.9928,
-      "recall": 0.9844,
-      "f1Score": 0.9886
+      "accuracy": 0.9905,
+      "precision": 0.9938,
+      "recall": 0.9872,
+      "f1Score": 0.9905,
+      "rocAuc": 0.999
     },
     "confusionMatrix": {
-      "trueNegative": 2095,
-      "falsePositive": 15,
-      "falseNegative": 33,
-      "truePositive": 2076
+      "trueNegative": 2097,
+      "falsePositive": 13,
+      "falseNegative": 27,
+      "truePositive": 2082
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
-      "featureCount": 30010,
+      "featureCount": 150010,
       "testSplitRatio": 0.2,
+      "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -402,25 +383,28 @@
     "vectorizer": "vectorizer.joblib",
     "styleFeatureCount": 10,
     "metrics": {
-      "accuracy": 0.9912,
-      "precision": 0.9976,
-      "recall": 0.9848,
-      "f1Score": 0.9912
+      "accuracy": 0.9896,
+      "precision": 0.9924,
+      "recall": 0.9867,
+      "f1Score": 0.9895,
+      "rocAuc": 0.9992
     },
     "confusionMatrix": {
-      "trueNegative": 2105,
-      "falsePositive": 5,
-      "falseNegative": 32,
-      "truePositive": 2077
+      "trueNegative": 2094,
+      "falsePositive": 16,
+      "falseNegative": 28,
+      "truePositive": 2081
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
-      "featureCount": 30010,
+      "featureCount": 150010,
       "testSplitRatio": 0.2,
+      "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -478,26 +462,27 @@
     "runtime": "pytorch-mlp",
     "ensembleWeight": 0.5,
     "metrics": {
-      "accuracy": 0.9964,
-      "precision": 0.9943,
-      "recall": 0.9986,
-      "f1Score": 0.9965,
-      "rocAuc": 0.9999
+      "accuracy": 0.9969,
+      "precision": 0.9986,
+      "recall": 0.9953,
+      "f1Score": 0.9969,
+      "rocAuc": 0.9998
     },
     "confusionMatrix": {
-      "trueNegative": 2098,
-      "falsePositive": 12,
-      "falseNegative": 3,
-      "truePositive": 2106
+      "trueNegative": 2107,
+      "falsePositive": 3,
+      "falseNegative": 10,
+      "truePositive": 2099
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
-      "featureCount": 10010,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 split (seed 42))",
+      "featureCount": 10010
     }
   },
   {
@@ -513,61 +498,27 @@
     "runtime": "pytorch-charcnn",
     "ensembleWeight": 0.5,
     "metrics": {
-      "accuracy": 0.9983,
+      "accuracy": 0.9938,
       "precision": 1.0,
-      "recall": 0.9967,
-      "f1Score": 0.9983,
-      "rocAuc": 1.0
+      "recall": 0.9877,
+      "f1Score": 0.9938,
+      "rocAuc": 0.9998
     },
     "confusionMatrix": {
       "trueNegative": 2110,
       "falsePositive": 0,
-      "falseNegative": 7,
-      "truePositive": 2102
+      "falseNegative": 26,
+      "truePositive": 2083
     },
     "training": {
       "totalSamples": 21092,
-      "trainSamples": 16873,
+      "trainSamples": 14763,
+      "valSamples": 2110,
       "testSamples": 4219,
-      "featureCount": 1002,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
-    }
-  },
-  {
-    "id": "tinytransformer",
-    "name": "Tiny Transformer (from scratch)",
-    "nameFa": "ترنسفورمر کوچک (از ابتدا)",
-    "description": "A small Transformer encoder trained from scratch (no pretraining): two self-attention layers with 4 heads over the shared word vocabulary, learned positional embeddings and a feed-forward width of 256, pooled by masked mean over real tokens, followed by dropout and a linear head. Trained from scratch on CPU on the canonical split to distinguish AI-generated content from human writing.",
-    "descriptionFa": "رمزگذار کوچک ترنسفورمر آموزش‌دیده از ابتدا (بدون پیش‌آموزش): دو لایهٔ توجه خودکار با ۴ سر روی همان واژگان مشترک مدل‌های واژگانی، embeddingهای موقعیتی آموخته‌شده و بازخورد پیش‌رو با عرض ۲۵۶ که با میانگین‌گیری ماسک‌شده از توکن‌های واقعی جمع‌بندی می‌شود و پس از آن dropout و سر خطی قرار دارد. از ابتدا روی CPU و تفکیک مرجع آموزش دیده تا متن تولیدشده توسط هوش مصنوعی را از نوشته انسان جدا کند.",
-    "algorithm": "Transformer encoder (2 layers, from scratch)",
-    "type": "dl",
-    "version": "1.0",
-    "filename": "tinyTransformerModel.pt",
-    "runtime": "pytorch-tinytransformer",
-    "ensembleWeight": 0.5,
-    "metrics": {
-      "accuracy": 0.9891,
-      "precision": 0.991,
-      "recall": 0.9872,
-      "f1Score": 0.9891,
-      "rocAuc": 0.9989
-    },
-    "confusionMatrix": {
-      "trueNegative": 2091,
-      "falsePositive": 19,
-      "falseNegative": 27,
-      "truePositive": 2082
-    },
-    "training": {
-      "totalSamples": 21092,
-      "trainSamples": 16873,
-      "testSamples": 4219,
-      "featureCount": 30002,
-      "testSplitRatio": 0.2,
-      "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 split (seed 42))",
+      "featureCount": 1002
     }
   },
   {

@@ -24,7 +24,6 @@ from aitextd.architectures import (
     QwenClassifier,
     SystemOneDecisionModel,
     TextCNNClassifier,
-    TinyTransformerClassifier,
 )
 from aitextd.features import STYLE_FEATURE_NAMES
 
@@ -383,27 +382,6 @@ def load_charcnn_model(md: dict) -> dict:
     return {"model": model, "vocab": vocab, "config": config}
 
 
-def load_tinytransformer_model(md: dict) -> dict:
-    checkpoint = torch.load(
-        paths.model_path(md["filename"]), map_location="cpu", weights_only=False
-    )
-    config = checkpoint["config"]
-    vocab = checkpoint["vocab"]
-    model = TinyTransformerClassifier(
-        vocab_size=len(vocab),
-        embed_dim=config["embed_dim"],
-        n_layers=config["n_layers"],
-        n_heads=config["n_heads"],
-        ff_dim=config["ff_dim"],
-        max_len=config["max_len"],
-        pad_idx=config["pad_idx"],
-        dropout=config.get("dropout", 0.3),
-    )
-    model.load_state_dict(checkpoint["state_dict"])
-    model.eval()
-    return {"model": model, "vocab": vocab, "config": config}
-
-
 LOADERS = {
     "sklearn-tfidf": load_sklearn_model,
     "pytorch-lstm": load_lstm_model,
@@ -415,6 +393,5 @@ LOADERS = {
     "pytorch-laya": load_laya_model,
     "pytorch-mlp": load_mlp_model,
     "pytorch-charcnn": load_charcnn_model,
-    "pytorch-tinytransformer": load_tinytransformer_model,
     "pytorch-qwen": load_qwen_model,
 }
