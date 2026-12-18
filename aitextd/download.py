@@ -35,7 +35,7 @@ SHARED_REPO_PATHS: tuple[str, ...] = (
     "parsbert_tokenizer/tokenizer.json",
     "parsbert_tokenizer/tokenizer_config.json",
     "qwen3.5_0.8b_base",
-    "qwen_adapter"
+    "qwen_adapter/*"
 
     
 )
@@ -129,9 +129,10 @@ def download_missing(
         if "qwen3.5_0.8b_base" in missing:
             snapshot_download(
             repo_id="Qwen/Qwen3.5-0.8B-Base",
-            local_dir=str(models_dir),
+            local_dir=str(paths.QWEN_BASE_DIR),
             )
             missing.remove("qwen3.5_0.8b_base")
+        print(missing_paths())
         snapshot_download(
             repo_id=repo_id,
             local_dir=str(models_dir),
