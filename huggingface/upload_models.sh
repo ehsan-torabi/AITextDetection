@@ -56,6 +56,7 @@ run models/gpt2-fa.mdl gpt2-fa.mdl
 run models/gpt2-fa-tokenizer.mdl gpt2-fa-tokenizer.mdl
 run models/gpt2_tokenizer gpt2_tokenizer
 run models/parsbert_tokenizer parsbert_tokenizer
+run models/qwen_adapter
 
 # --- Laya RLCD fine-tune (final checkpoint only) --------------------------------
 run models/laya_persian laya_persian --exclude "checkpoint_latest/*"

@@ -32,7 +32,7 @@
       "featureCount": 30002,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "processedDataset.csv"
     }
   },
   {
@@ -68,7 +68,7 @@
       "featureCount": 30002,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "processedDataset.csv"
     }
   },
   {
@@ -104,7 +104,7 @@
       "featureCount": 30002,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "processedDataset.csv"
     }
   },
   {
@@ -138,7 +138,7 @@
       "featureCount": 768,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv"
+      "dataset": "processedDataset.csv"
     }
   },
   {
@@ -248,7 +248,7 @@
       "testSplitRatio": 0.2,
       "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
+      "dataset": "processedDataset.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -287,7 +287,7 @@
       "testSplitRatio": 0.2,
       "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
+      "dataset": "processedDataset.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -326,7 +326,7 @@
       "testSplitRatio": 0.2,
       "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
+      "dataset": "processedDataset.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -365,7 +365,7 @@
       "testSplitRatio": 0.2,
       "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
+      "dataset": "processedDataset.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -404,7 +404,7 @@
       "testSplitRatio": 0.2,
       "valSplitRatio": 0.1,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 train/test/val, seed 42)"
+      "dataset": "processedDataset.csv (70/20/10 train/test/val, seed 42)"
     },
     "ensembleWeight": 1.0
   },
@@ -481,7 +481,7 @@
       "testSamples": 4219,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 split (seed 42))",
+      "dataset": "processedDataset.csv (70/20/10 split (seed 42))",
       "featureCount": 10010
     }
   },
@@ -517,7 +517,7 @@
       "testSamples": 4219,
       "testSplitRatio": 0.2,
       "randomSeed": 42,
-      "dataset": "persian_ai_generated_final.csv + blogs.csv (70/20/10 split (seed 42))",
+      "dataset": "processedDataset.csv (70/20/10 split (seed 42))",
       "featureCount": 1002
     }
   },
@@ -525,13 +525,13 @@
     "id": "qwen3.5-0.8b",
     "name": "Qwen3.5-0.8B (LoRA)",
     "nameFa": "کوئن ۳.۵ (۰.۸ میلیارد، LoRA)",
-    "description": "Qwen/Qwen3.5-0.8B-Base fine-tuned with LoRA adapters on text layers, masked mean pooling over non-padding tokens, and a linear classification head. Trained on Shekar-normalized Persian text (max 512 tokens) with cosine LR decay, label smoothing, and validation-loss early stopping.",
-    "descriptionFa": "مدل Qwen/Qwen3.5-0.8B-Base فاین‌تیون‌شده با آداپتورهای LoRA روی لایه‌های متنی، میانگین‌گیری ماسک‌شده روی توکن‌های واقعی و سر خطی دسته‌بندی. آموزش‌دیده روی متن فارسی نرمال‌شده با Shekar (حداکثر ۵۱۲ توکن) همراه با افت کسینوسی نرخ یادگیری، هموارسازی برچسب و توقف زودهنگام بر پایه اعتبارسنجی.",
+    "description": "Qwen3.5-0.8B-Base fine-tuned with LoRA adapters on text layers, masked mean pooling over non-padding tokens, and a linear classification head. Trained on Shekar-normalized Persian text (max 512 tokens) with cosine LR decay, label smoothing, and validation-loss early stopping.",
+    "descriptionFa": "مدل Qwen3.5-0.8B-Base فاین‌تیون‌شده با آداپتورهای LoRA روی لایه‌های متنی، میانگین‌گیری ماسک‌شده روی توکن‌های واقعی و سر خطی دسته‌بندی. آموزش‌دیده روی متن فارسی نرمال‌شده با Shekar (حداکثر ۵۱۲ توکن) همراه با افت کسینوسی نرخ یادگیری، هموارسازی برچسب و توقف زودهنگام بر پایه اعتبارسنجی.",
     "algorithm": "Qwen3.5-0.8B-Base + LoRA (masked mean pooling + linear head)",
     "type": "dl",
     "version": "1.0",
-    "filename": "Qwen/persian-ai-detector-qwen",
-    "base_model": "Qwen/qwen3.5_0.8b_base",
+    "filename": "qwen_adapter",
+    "base_model": "qwen3.5_0.8b_base",
     "runtime": "pytorch-qwen",
     "max_len": 512,
     "threshold": 0.57,

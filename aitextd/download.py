@@ -34,6 +34,10 @@ SHARED_REPO_PATHS: tuple[str, ...] = (
     "gpt2_tokenizer/tokenizer_config.json",
     "parsbert_tokenizer/tokenizer.json",
     "parsbert_tokenizer/tokenizer_config.json",
+    "qwen3.5_0.8b_base",
+    "qwen_adapter"
+
+    
 )
 
 # The fine-tuned Laya artifact is a checkpoint directory, not a single file;
@@ -122,6 +126,12 @@ def download_missing(
     returned (an empty list means models/ is serving-ready).
     """
     try:
+        if "qwen3.5_0.8b_base" in missing:
+            snapshot_download(
+            repo_id="Qwen/Qwen3.5-0.8B-Base",
+            local_dir=str(models_dir),
+            )
+            missing.remove("qwen3.5_0.8b_base")
         snapshot_download(
             repo_id=repo_id,
             local_dir=str(models_dir),
@@ -134,3 +144,4 @@ def download_missing(
             flush=True,
         )
     return missing_paths(tuple(missing), models_dir)
+
